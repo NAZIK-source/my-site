@@ -107,6 +107,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(18,22,29,.88);backdrop-f
 .case p{color:var(--mut);font-size:14.5px;margin-bottom:6px}
 .case p b{color:var(--txt);font-weight:600}
 .case .lnk{display:inline-block;margin-top:10px;color:var(--gold);font-weight:600;font-size:14px}
+.vgrid{grid-template-columns:repeat(2,1fr)}
 .vcard{padding:0;overflow:hidden}
 .vbox{aspect-ratio:16/9;background:#0b0e13}
 .vbox video{width:100%;height:100%;object-fit:cover;display:block}
@@ -262,11 +263,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  <div class="wrap">
   <div class="eyebrow">Видео</div>
   <h2>Как это работает на деле</h2>
-  <p class="lead">Три сценария, которые бот делает за вас каждый день.</p>
-  <div class="grid3">
+  <p class="lead">Четыре сценария, которые бот и сайт делают за вас каждый день.</p>
+  <div class="grid3 vgrid">
    <article class="card vcard"><div class="vbox"><video muted loop playsinline preload="none" poster="assets/demo-poster.jpg" data-src="assets/demo.mp4"></video></div><div class="vb"><h3>Заявки и ответ клиенту</h3><p>Бот собирает имя, телефон, задачу. Готовит ответ, вы нажимаете «Отправить».</p></div></article>
    <article class="card vcard"><div class="vbox"><video muted loop playsinline preload="none" poster="assets/ai-chat-poster.jpg" data-src="assets/ai-chat.mp4"></video></div><div class="vb"><h3>ИИ-помощник 24/7</h3><p>Отвечает про цены, наличие и доставку, оформляет заказы даже ночью.</p></div></article>
    <article class="card vcard"><div class="vbox"><video muted loop playsinline preload="none" poster="assets/reports-poster.jpg" data-src="assets/reports.mp4"></video></div><div class="vb"><h3>Автоматизация отчётов</h3><p>Фото, материалы, геолокация. Руководитель получает готовый PDF и сводку за день.</p></div></article>
+   <article class="card vcard"><div class="vbox"><video muted loop playsinline preload="none" poster="assets/qr-menu-poster.jpg" data-src="assets/qr-menu.mp4"></video></div><div class="vb"><h3>QR-меню для заведений</h3><p>Гость сканирует QR, заказывает, зовёт официанта и оставляет отзыв. Вы правите цены сами.</p></div></article>
   </div>
  </div>
 </section>
