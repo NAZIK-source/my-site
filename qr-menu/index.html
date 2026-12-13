@@ -11,7 +11,7 @@
 <style>
 :root{--bg:#12161d;--card:#1c222c;--card2:#232a36;--line:#2c3441;--txt:#eef1f6;--mut:#9aa6b8;--gold:#c9a24a;--gold2:#e2bf6b;--ok:#3ecf8e;--red:#ff7a6b}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:96px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:150px}
 header{padding:18px 18px 10px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 h1{font-family:Montserrat;font-weight:800;font-size:23px;letter-spacing:-.01em}
 h1 b{color:var(--gold)}
@@ -26,28 +26,52 @@ h1 b{color:var(--gold)}
 .cats button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#181408;border-color:transparent;font-weight:600}
 .sec{padding:6px 18px 0}
 .sec h2{font-family:Montserrat;font-size:17px;margin:18px 0 6px;color:var(--gold)}
-.it{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
+.it{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--line);align-items:flex-start}
 .it .ic{width:68px;height:68px;border-radius:14px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:32px;flex:none}
 .it .bd{flex:1;min-width:0}
 .it .r1{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15.5px}
 .it .pr{white-space:nowrap;color:var(--gold2)}
 .it p{color:var(--mut);font-size:13px;margin-top:3px;line-height:1.4}
-.tags{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.rowb{display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:8px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:8px}
 .t-hit{background:rgba(201,162,74,.18);color:var(--gold2)}
 .t-veg{background:rgba(62,207,142,.15);color:var(--ok)}
 .t-hot{background:rgba(255,122,107,.15);color:var(--red)}
 .t-18{background:var(--card2);color:var(--mut)}
+.add{width:34px;height:34px;border-radius:50%;border:0;background:var(--gold);color:#181408;font-size:22px;font-weight:700;line-height:1;cursor:pointer;flex:none}
+.qty{display:flex;align-items:center;gap:8px;background:var(--card2);border-radius:20px;padding:3px}
+.qty button{width:28px;height:28px;border-radius:50%;border:0;background:var(--gold);color:#181408;font-size:18px;font-weight:700;cursor:pointer}
+.qty span{min-width:16px;text-align:center;font-weight:600;font-size:14px}
 .it.stop{opacity:.45}.it.stop .pr{color:var(--mut);font-size:12.5px;font-weight:500}
 .promo{margin:22px 18px 0;background:linear-gradient(135deg,#232018,#1c222c);border:1px solid rgba(201,162,74,.4);border-radius:16px;padding:16px;font-size:13.5px;color:var(--mut)}
 .promo b{display:block;color:var(--txt);font-size:15px;margin-bottom:4px}
-.promo a{display:inline-block;margin-top:10px;background:var(--gold);color:#181408;font-weight:700;padding:9px 16px;border-radius:10px;text-decoration:none;font-size:14px}
-.bar{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(18,22,29,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;gap:10px}
-.bar button,.bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:600 14.5px Inter;padding:13px;border-radius:13px;cursor:pointer;text-decoration:none}
+.promo a{display:inline-block;margin-top:10px;margin-right:8px;background:var(--gold);color:#181408;font-weight:700;padding:9px 16px;border-radius:10px;text-decoration:none;font-size:14px}
+.promo a.l{background:var(--card2);color:var(--txt)}
+.bars{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;z-index:8}
+.cartbar{margin:0 14px 8px;display:none;align-items:center;justify-content:space-between;background:var(--gold);color:#181408;font-weight:700;border-radius:14px;padding:13px 16px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.cartbar.on{display:flex}
+.bar{padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(18,22,29,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;gap:10px}
+.bar button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:600 14.5px Inter;padding:13px;border-radius:13px;cursor:pointer}
 .bar .call{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#181408;border-color:transparent}
-#toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--card2);border:1px solid var(--gold);padding:12px 18px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:20;max-width:90%;text-align:center}
+#toast{position:fixed;left:50%;bottom:150px;transform:translate(-50%,20px);background:var(--card2);border:1px solid var(--gold);padding:12px 18px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:30;max-width:90%;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-body.embed{padding-bottom:84px}
+.ov{position:fixed;inset:0;background:rgba(5,7,10,.7);z-index:20;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{width:100%;max-width:560px;background:var(--card);border-radius:22px 22px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));border-top:1px solid var(--line);max-height:88vh;overflow:auto}
+.sheet h3{font-family:Montserrat;font-size:19px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.sheet h3 button{background:none;border:0;color:var(--mut);font-size:26px;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--txt);font:500 15.5px Inter;padding:15px;border-radius:13px;margin-bottom:9px;cursor:pointer}
+.opt:active{border-color:var(--gold)}
+.stars{display:flex;gap:6px;font-size:38px;margin:6px 0 12px}
+.stars button{background:none;border:0;color:#3a4352;cursor:pointer;font-size:38px;line-height:1}
+.stars button.on{color:var(--gold2)}
+.sheet input,.sheet textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:13px;font:15px Inter;margin-bottom:10px}
+.sheet textarea{min-height:90px;resize:vertical}
+.pbtn{width:100%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#181408;border:0;border-radius:13px;padding:15px;font:700 16px Inter;cursor:pointer}
+.crow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ctot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin:14px 0}
+body.embed{padding-bottom:140px}
 </style>
 </head>
 <body>
@@ -59,50 +83,79 @@ body.embed{padding-bottom:84px}
 <nav class="cats" id="cats" aria-label="Категории"></nav>
 <main id="menu"></main>
 <div class="promo" id="promo"></div>
-<div class="bar"><button class="call" id="call"></button><button id="rate"></button></div>
+<div class="bars">
+ <div class="cartbar" id="cartbar"></div>
+ <div class="bar"><button class="call" id="call"></button><button id="rate"></button></div>
+</div>
 <div id="toast" role="status"></div>
+<div class="ov" id="ovCall"><div class="sheet"><h3><span id="callT"></span><button data-close>×</button></h3><div id="callOpts"></div></div></div>
+<div class="ov" id="ovRate"><div class="sheet"><h3><span id="rateT"></span><button data-close>×</button></h3><div class="stars" id="stars"></div><input id="rName"><textarea id="rText"></textarea><button class="pbtn" id="rSend"></button></div></div>
+<div class="ov" id="ovCart"><div class="sheet"><h3><span id="cartT"></span><button data-close>×</button></h3><div id="cartList"></div><div class="ctot"><span id="totL"></span><span id="totV"></span></div><button class="pbtn" id="cSend"></button></div></div>
+<script src="data.js"></script>
 <script>
-var T={ru:{meta:'12:00–00:00 · Алматы',table:'Стол №',call:'🔔 Позвать официанта',called:'Официант уже идёт к столу №',stop:'Нет в наличии',hit:'Хит',veg:'Веган',hot:'Острое',promoT:'Это демо QR-меню от BotPro.kz',promoD:'Такое же меню для вашего заведения: правки в админке за минуту, QR не меняется, стоп-лист, 3 языка.',promoB:'Хочу такое меню',rate:'⭐ Оценить',thx:'Спасибо за оценку!'},
-kz:{meta:'12:00–00:00 · Алматы',table:'Үстел №',call:'🔔 Даяшыны шақыру',called:'Даяшы үстелге келе жатыр №',stop:'Қалмаған',hit:'Хит',veg:'Вегандық',hot:'Ащы',promoT:'Бұл BotPro.kz-тің QR-мәзір демосы',promoD:'Сіздің мекемеңізге де осындай мәзір: админкада бір минутта түзету, QR өзгермейді, стоп-лист, 3 тіл.',promoB:'Маған да керек',rate:'⭐ Бағалау',thx:'Бағаңыз үшін рахмет!'},
-en:{meta:'12:00–00:00 · Almaty',table:'Table #',call:'🔔 Call a waiter',called:'A waiter is coming to table #',stop:'Unavailable',hit:'Popular',veg:'Vegan',hot:'Spicy',promoT:'This is a QR-menu demo by BotPro.kz',promoD:'The same menu for your venue: edit in a minute, the QR never changes, stop-list, 3 languages.',promoB:'I want this menu',rate:'⭐ Rate us',thx:'Thanks for your rating!'}};
-var C=[{id:'hot',ru:'Горячее',kz:'Ыстық тағамдар',en:'Mains'},{id:'st',ru:'Закуски',kz:'Тағамдар',en:'Starters'},{id:'sal',ru:'Салаты',kz:'Салаттар',en:'Salads'},{id:'dr',ru:'Напитки',kz:'Сусындар',en:'Drinks'},{id:'bar',ru:'Бар',kz:'Бар',en:'Bar'}];
-var I=[
-{c:'hot',i:'🥩',p:18500,tg:['hit'],ru:['Стейк рибай','300 г, мраморная говядина, соус демиглас'],kz:['Рибай стейкі','300 г, мәрмәр сиыр еті, демиглас тұздығы'],en:['Ribeye steak','300 g marbled beef, demi-glace']},
-{c:'hot',i:'🍚',p:5200,tg:['hit'],ru:['Плов с бараниной','Рассыпчатый рис, нут, чеснок'],kz:['Қой етінен палау','Борпылдақ күріш, ноқат, сарымсақ'],en:['Lamb plov','Fluffy rice, chickpeas, garlic']},
-{c:'hot',i:'🍜',p:3900,tg:['hot'],ru:['Лагман','Домашняя лапша, говядина, овощи'],kz:['Лағман','Үй кеспесі, сиыр еті, көкөністер'],en:['Laghman','Hand-pulled noodles, beef, vegetables']},
-{c:'hot',i:'🍆',p:4200,tg:['veg'],ru:['Овощи на мангале','Баклажан, перец, цукини'],kz:['Мангалдағы көкөністер','Баклажан, бұрыш, кабачок'],en:['Grilled vegetables','Eggplant, pepper, zucchini']},
-{c:'hot',i:'🍲',p:4800,tg:[],stop:1,ru:['Том ям','Кокосовое молоко, креветки, лайм'],kz:['Том ям','Кокос сүті, асшаяндар, лайм'],en:['Tom yum','Coconut milk, shrimp, lime']},
-{c:'st',i:'🥟',p:1800,tg:[],ru:['Самса с говядиной','Слоёное тесто, говядина, лук'],kz:['Сиыр етті самса','Қатпарлы қамыр, сиыр еті, пияз'],en:['Beef samsa','Flaky pastry, beef, onion']},
-{c:'st',i:'🫓',p:2900,tg:['veg'],ru:['Хумус с лепёшкой','Нут, тахини, оливковое масло'],kz:['Нан қосылған хумус','Ноқат, тахини, зәйтүн майы'],en:['Hummus with flatbread','Chickpeas, tahini, olive oil']},
-{c:'sal',i:'🥗',p:3600,tg:['hit'],ru:['Цезарь с курицей','Романо, пармезан, соус цезарь'],kz:['Тауық етті Цезарь','Романо, пармезан, цезарь тұздығы'],en:['Chicken Caesar','Romaine, parmesan, Caesar dressing']},
-{c:'sal',i:'🥒',p:3200,tg:['veg'],ru:['Греческий','Томаты, огурцы, маслины, фета'],kz:['Грек салаты','Қызанақ, қияр, зәйтүн, фета'],en:['Greek salad','Tomatoes, cucumber, olives, feta']},
-{c:'dr',i:'🥭',p:2400,tg:[],ru:['Лимонад манго-маракуйя','0,5 л, свежие фрукты, мята'],kz:['Манго-маракуйя лимонады','0,5 л, жаңа піскен жемістер, жалбыз'],en:['Mango-passion lemonade','0.5 l, fresh fruit, mint']},
-{c:'dr',i:'🍵',p:1200,tg:[],ru:['Чай с чабрецом','Чайник 0,6 л'],kz:['Жусан шәйі','Шайнек 0,6 л'],en:['Thyme tea','Pot 0.6 l']},
-{c:'bar',i:'🍹',p:3500,tg:['18'],ru:['Мохито','Ром, лайм, мята, содовая'],kz:['Мохито','Ром, лайм, жалбыз, сода'],en:['Mojito','Rum, lime, mint, soda']},
-{c:'bar',i:'🍊',p:3900,tg:['18'],ru:['Апероль шприц','Апероль, просекко, апельсин'],kz:['Апероль шприц','Апероль, просекко, апельсин'],en:['Aperol spritz','Aperol, prosecco, orange']}];
-var L='ru',cat='all';try{L=localStorage.getItem('qm_l')||'ru'}catch(e){}
+var T={ru:{meta:'12:00–00:00 · Алматы',table:'Стол №',call:'🔔 Позвать',rate:'⭐ Отзыв',stop:'Нет в наличии',hit:'Хит',veg:'Веган',hot:'Острое',
+ callT:'Чем помочь?',c1:'🙋 Позвать официанта',c2:'🧾 Принести счёт',c3:'🧹 Убрать со стола',calledOk:'Готово! Официант идёт к столу №',
+ rateT:'Оцените визит',rName:'Ваше имя (необязательно)',rText:'Что понравилось или что улучшить?',rSend:'Отправить отзыв',thx:'Спасибо за отзыв! Он уже у управляющего.',pickStar:'Поставьте оценку',
+ cart:'Ваш заказ',items:'поз.',open:'Открыть',total:'Итого',send:'Отправить заказ официанту',empty:'Корзина пуста',sentOk:'Заказ принят! Скоро принесём. №',
+ promoT:'Это демо QR-меню от BotPro.kz',promoD:'Такое же меню для вашего заведения: правки в админке за минуту, QR не меняется, стоп-лист, 3 языка, вызов официанта, заказ и отзывы.',promoB:'Хочу такое меню',promoA:'Админка (демо)'},
+kz:{meta:'12:00–00:00 · Алматы',table:'Үстел №',call:'🔔 Шақыру',rate:'⭐ Пікір',stop:'Қалмаған',hit:'Хит',veg:'Вегандық',hot:'Ащы',
+ callT:'Қалай көмектесейін?',c1:'🙋 Даяшыны шақыру',c2:'🧾 Шотты әкелу',c3:'🧹 Үстелді жинау',calledOk:'Дайын! Даяшы үстелге келе жатыр №',
+ rateT:'Келуіңізді бағалаңыз',rName:'Атыңыз (міндетті емес)',rText:'Не ұнады немесе нені жақсартуға болады?',rSend:'Пікір жіберу',thx:'Пікіріңіз үшін рахмет! Ол басшыға жетті.',pickStar:'Баға қойыңыз',
+ cart:'Тапсырысыңыз',items:'поз.',open:'Ашу',total:'Барлығы',send:'Тапсырысты даяшыға жіберу',empty:'Себет бос',sentOk:'Тапсырыс қабылданды! Жақында әкелеміз. №',
+ promoT:'Бұл BotPro.kz-тің QR-мәзір демосы',promoD:'Сіздің мекемеңізге де осындай мәзір: админкада бір минутта түзету, QR өзгермейді, стоп-лист, 3 тіл, даяшыны шақыру, тапсырыс және пікірлер.',promoB:'Маған да керек',promoA:'Админка (демо)'},
+en:{meta:'12:00–00:00 · Almaty',table:'Table #',call:'🔔 Call',rate:'⭐ Review',stop:'Unavailable',hit:'Popular',veg:'Vegan',hot:'Spicy',
+ callT:'How can we help?',c1:'🙋 Call a waiter',c2:'🧾 Bring the bill',c3:'🧹 Clear the table',calledOk:'Done! A waiter is coming to table #',
+ rateT:'Rate your visit',rName:'Your name (optional)',rText:'What did you like or what can we improve?',rSend:'Send review',thx:'Thanks! Your review has reached the manager.',pickStar:'Please pick a rating',
+ cart:'Your order',items:'items',open:'Open',total:'Total',send:'Send order to the waiter',empty:'Cart is empty',sentOk:'Order received! Coming soon. #',
+ promoT:'This is a QR-menu demo by BotPro.kz',promoD:'The same menu for your venue: edit in a minute, the QR never changes, stop-list, 3 languages, waiter call, ordering and reviews.',promoB:'I want this menu',promoA:'Admin (demo)'}};
+var L='ru',cat='',cart={},stars=0;try{L=localStorage.getItem('qm_l')||'ru'}catch(e){}
 var q=new URLSearchParams(location.search),tb=q.get('t')||'7';
 if(q.get('embed'))document.body.className='embed';
 var $=function(id){return document.getElementById(id)};
 function fmt(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸'}
+function toast(m){var t=$('toast');t.textContent=m;t.className='on';clearTimeout(toast.h);toast.h=setTimeout(function(){t.className=''},2600)}
+function cartInfo(){var n=0,s=0,its=QM.items();Object.keys(cart).forEach(function(id){var x=its.filter(function(i){return i.id===id})[0];if(x&&cart[id]>0){n+=cart[id];s+=cart[id]*x.p}});return{n:n,s:s}}
 function draw(){
- var t=T[L];$('meta').textContent=t.meta;$('tbl').textContent=t.table+tb;$('call').textContent=t.call;$('rate').textContent=t.rate;
+ var t=T[L],its=QM.items().filter(function(x){return !x.hide});
+ $('meta').textContent=t.meta;$('tbl').textContent=t.table+tb;$('call').textContent=t.call;$('rate').textContent=t.rate;
  document.documentElement.lang=L==='kz'?'kk':L;
  document.querySelectorAll('#lang button').forEach(function(b){b.className=b.dataset.l===L?'on':''});
- $('cats').innerHTML=C.map(function(c){return '<button data-c="'+c.id+'" class="'+(cat===c.id?'on':'')+'">'+c[L]+'</button>'}).join('');
- var h='';C.forEach(function(c){
+ $('cats').innerHTML=QM.cats.map(function(c){return '<button data-c="'+c.id+'" class="'+(cat===c.id?'on':'')+'">'+c[L]+'</button>'}).join('');
+ var h='';QM.cats.forEach(function(c){
+  var list=its.filter(function(x){return x.c===c.id});if(!list.length)return;
   h+='<section class="sec" id="s_'+c.id+'"><h2>'+c[L]+'</h2>';
-  I.filter(function(x){return x.c===c.id}).forEach(function(x){
+  list.forEach(function(x){
    var tg=x.tg.map(function(k){return k==='18'?'<span class="tag t-18">18+</span>':'<span class="tag t-'+k+'">'+t[k]+'</span>'}).join('');
-   h+='<div class="it'+(x.stop?' stop':'')+'"><div class="ic">'+x.i+'</div><div class="bd"><div class="r1"><span>'+x[L][0]+'</span><span class="pr">'+(x.stop?t.stop:fmt(x.p))+'</span></div><p>'+x[L][1]+'</p>'+(tg?'<div class="tags">'+tg+'</div>':'')+'</div></div>';
+   var ctl=x.stop?'':(cart[x.id]?'<div class="qty"><button data-m="'+x.id+'">−</button><span>'+cart[x.id]+'</span><button data-a="'+x.id+'">+</button></div>':'<button class="add" data-a="'+x.id+'" aria-label="+">+</button>');
+   h+='<div class="it'+(x.stop?' stop':'')+'"><div class="ic">'+x.i+'</div><div class="bd"><div class="r1"><span>'+x[L][0]+'</span><span class="pr">'+(x.stop?t.stop:fmt(x.p))+'</span></div><p>'+x[L][1]+'</p><div class="rowb"><div class="tags">'+tg+'</div>'+ctl+'</div></div></div>';
   });h+='</section>'});
  $('menu').innerHTML=h;
- $('promo').innerHTML='<b>'+t.promoT+'</b>'+t.promoD+'<br><a href="https://wa.me/77751810595?text='+encodeURIComponent('Здравствуйте! Хочу QR-меню для моего заведения')+'" target="_blank" rel="noopener">'+t.promoB+'</a>';
+ $('promo').innerHTML='<b>'+t.promoT+'</b>'+t.promoD+'<br><a href="https://wa.me/77751810595?text='+encodeURIComponent('Здравствуйте! Хочу QR-меню для моего заведения')+'" target="_blank" rel="noopener">'+t.promoB+'</a><a class="l" href="admin.html" target="_top">'+t.promoA+'</a>';
+ var ci=cartInfo(),cb=$('cartbar');cb.className='cartbar'+(ci.n?' on':'');cb.innerHTML='<span>🛒 '+ci.n+' '+t.items+'</span><span>'+fmt(ci.s)+' · '+t.open+'</span>';
 }
+function openOv(id){$(id).className='ov on'}
+document.querySelectorAll('.ov').forEach(function(o){o.addEventListener('click',function(e){if(e.target===o||e.target.hasAttribute('data-close'))o.className='ov'})});
 $('lang').addEventListener('click',function(e){var l=e.target.dataset&&e.target.dataset.l;if(l){L=l;try{localStorage.setItem('qm_l',l)}catch(x){}draw()}});
 $('cats').addEventListener('click',function(e){var c=e.target.dataset&&e.target.dataset.c;if(c){cat=c;draw();var s=$('s_'+c);if(s)window.scrollTo({top:s.offsetTop-62,behavior:'smooth'})}});
-$('call').addEventListener('click',function(){var t=$('toast');t.textContent=T[L].called+tb;t.className='on';setTimeout(function(){t.className=''},2600)});
-$('rate').addEventListener('click',function(){var t=$('toast');t.textContent=T[L].thx;t.className='on';setTimeout(function(){t.className=''},2200)});
+$('menu').addEventListener('click',function(e){var a=e.target.dataset&&e.target.dataset.a,m=e.target.dataset&&e.target.dataset.m;
+ if(a){cart[a]=(cart[a]||0)+1;draw()}if(m){cart[m]=Math.max(0,(cart[m]||0)-1);if(!cart[m])delete cart[m];draw()}});
+/* вызов */
+$('call').addEventListener('click',function(){var t=T[L];$('callT').textContent=t.callT;$('callOpts').innerHTML=['c1','c2','c3'].map(function(k,i){return '<button class="opt" data-k="'+(i+1)+'">'+t[k]+'</button>'}).join('');openOv('ovCall')});
+$('callOpts').addEventListener('click',function(e){var k=e.target.dataset&&e.target.dataset.k;if(!k)return;
+ var kinds={1:'Позвать официанта',2:'Принести счёт',3:'Убрать со стола'};QM.push('calls',{t:tb,k:kinds[k],d:Date.now()});$('ovCall').className='ov';toast(T[L].calledOk+tb)});
+/* отзыв */
+function drawStars(){$('stars').innerHTML=[1,2,3,4,5].map(function(i){return '<button data-s="'+i+'" class="'+(i<=stars?'on':'')+'">★</button>'}).join('')}
+$('rate').addEventListener('click',function(){var t=T[L];stars=0;$('rateT').textContent=t.rateT;$('rName').placeholder=t.rName;$('rText').placeholder=t.rText;$('rSend').textContent=t.rSend;$('rName').value='';$('rText').value='';drawStars();openOv('ovRate')});
+$('stars').addEventListener('click',function(e){var s=e.target.dataset&&e.target.dataset.s;if(s){stars=+s;drawStars()}});
+$('rSend').addEventListener('click',function(){if(!stars){toast(T[L].pickStar);return}
+ QM.push('reviews',{n:$('rName').value.trim()||'Гость',r:stars,t:$('rText').value.trim(),d:Date.now(),t7:tb});$('ovRate').className='ov';toast(T[L].thx)});
+/* корзина */
+$('cartbar').addEventListener('click',function(){var t=T[L],its=QM.items(),h='';
+ Object.keys(cart).forEach(function(id){var x=its.filter(function(i){return i.id===id})[0];if(x)h+='<div class="crow"><span>'+x.i+' '+x[L][0]+' × '+cart[id]+'</span><span>'+fmt(cart[id]*x.p)+'</span></div>'});
+ $('cartT').textContent=t.cart;$('cartList').innerHTML=h||'<p style="color:var(--mut)">'+t.empty+'</p>';$('totL').textContent=t.total;$('totV').textContent=fmt(cartInfo().s);$('cSend').textContent=t.send;openOv('ovCart')});
+$('cSend').addEventListener('click',function(){var ci=cartInfo();if(!ci.n)return;var its=QM.items(),lines=[];
+ Object.keys(cart).forEach(function(id){var x=its.filter(function(i){return i.id===id})[0];if(x)lines.push(x.ru[0]+' × '+cart[id])});
+ var no=QM.state().orders.length+101;QM.push('orders',{no:no,t:tb,lines:lines,sum:ci.s,d:Date.now()});cart={};$('ovCart').className='ov';draw();toast(T[L].sentOk+no)});
 draw();
 </script>
 </body>

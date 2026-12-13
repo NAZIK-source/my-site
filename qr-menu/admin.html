@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Админка QR-меню — демо BotPro.kz</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12161d;--card:#1c222c;--card2:#232a36;--line:#2c3441;--txt:#eef1f6;--mut:#9aa6b8;--gold:#c9a24a;--gold2:#e2bf6b;--ok:#3ecf8e;--red:#ff7a6b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;flex-wrap:wrap;gap:10px}
+.top h1{font-family:Montserrat;font-size:22px;font-weight:800}.top h1 b{color:var(--gold)}
+.demo{background:rgba(201,162,74,.12);border:1px solid rgba(201,162,74,.4);color:var(--gold2);border-radius:12px;padding:10px 14px;font-size:13.5px;margin-bottom:16px}
+.links a,.btn{display:inline-block;background:var(--card);border:1px solid var(--line);color:var(--txt);padding:9px 14px;border-radius:10px;font:600 14px Inter;text-decoration:none;cursor:pointer}
+.btn.g{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#181408;border-color:transparent}
+.btn.r{color:var(--red)}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{background:var(--card);border:1px solid var(--line);color:var(--mut);padding:10px 16px;border-radius:12px;font:600 14.5px Inter;cursor:pointer}
+.tabs button.on{background:var(--gold);color:#181408;border-color:transparent}
+.panel{display:none}.panel.on{display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.st small{color:var(--mut);font-size:12.5px;display:block}.st strong{font-family:Montserrat;font-size:24px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);font-size:14.5px}
+th{color:var(--mut);font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+tr:last-child td{border-bottom:0}
+td input[type=number]{width:96px;background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:7px 9px;font:14px Inter}
+.sw{position:relative;width:42px;height:24px;display:inline-block}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#3a4352;border-radius:24px;cursor:pointer;transition:.2s}
+.sw span:before{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+span{background:var(--ok)}.sw input:checked+span:before{transform:translateX(18px)}
+.sw.stopsw input:checked+span{background:var(--red)}
+.add{background:var(--card);border:1px dashed rgba(201,162,74,.5);border-radius:14px;padding:16px;margin-top:16px;display:grid;grid-template-columns:1fr 1fr 110px 1fr auto;gap:10px;align-items:end}
+.add label{font-size:12.5px;color:var(--mut);display:block;margin-bottom:4px}
+.add input,.add select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:10px;font:14px Inter}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.card .h{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.card .s{color:var(--mut);font-size:13.5px;margin-top:4px}
+.star{color:var(--gold2)}
+.empty{color:var(--mut);padding:24px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:8px;background:rgba(255,122,107,.15);color:var(--red)}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.add{grid-template-columns:1fr 1fr}th:nth-child(3),td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><h1>Админка · Nomad <b>Grill</b></h1><div class="links"><a href="index.html?t=7">👁 Меню гостя</a> <a href="qr.html">🖨 QR для столов</a> <a href="../#qr">← На сайт</a></div></div>
+ <div class="demo">Демо-админка: изменения сохраняются только в вашем браузере и сразу видны в меню гостя. Откройте меню в соседней вкладке и поменяйте цену или поставьте блюдо в стоп-лист.</div>
+ <div class="tabs" id="tabs"><button data-p="menu" class="on">Меню</button><button data-p="live">Вызовы и заказы</button><button data-p="rev">Отзывы</button><button data-p="stat">Статистика</button></div>
+
+ <div class="panel on" id="p_menu">
+  <table><thead><tr><th>Блюдо</th><th>Категория</th><th>Цена, ₸</th><th>Стоп-лист</th><th>Показывать</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+  <form class="add" id="addf">
+   <div><label>Название (RU)</label><input id="aN" required placeholder="Пельмени"></div>
+   <div><label>Описание</label><input id="aD" placeholder="Говядина, сметана"></div>
+   <div><label>Цена, ₸</label><input id="aP" type="number" min="0" required placeholder="3500"></div>
+   <div><label>Категория</label><select id="aC"></select></div>
+   <button class="btn g" type="submit">+ Добавить</button>
+  </form>
+  <p style="margin-top:14px"><button class="btn r" id="reset">Сбросить демо-данные</button></p>
+ </div>
+
+ <div class="panel" id="p_live"><h3 style="margin-bottom:10px;font-family:Montserrat">🔔 Вызовы официанта</h3><div id="calls"></div><h3 style="margin:22px 0 10px;font-family:Montserrat">🛒 Заказы</h3><div id="orders"></div></div>
+ <div class="panel" id="p_rev"><div class="stats" style="grid-template-columns:repeat(2,1fr);max-width:420px"><div class="st"><small>Средняя оценка</small><strong id="avg">—</strong></div><div class="st"><small>Отзывов</small><strong id="rc">0</strong></div></div><div id="revs"></div></div>
+ <div class="panel" id="p_stat">
+  <div class="stats"><div class="st"><small>Сканов QR за неделю</small><strong>1 248</strong></div><div class="st"><small>Просмотров меню</small><strong>3 906</strong></div><div class="st"><small>Вызовов официанта</small><strong>214</strong></div><div class="st"><small>Заказов с телефона</small><strong>167</strong></div></div>
+  <table><thead><tr><th>Топ блюд за неделю</th><th>Заказов</th></tr></thead><tbody><tr><td>🍚 Плов с бараниной</td><td>74</td></tr><tr><td>🥩 Стейк рибай</td><td>58</td></tr><tr><td>🍹 Мохито</td><td>51</td></tr><tr><td>🥗 Цезарь с курицей</td><td>43</td></tr></tbody></table>
+  <p class="demo" style="margin-top:14px">Цифры в этой вкладке показаны для примера. В рабочей версии считаются по вашим сканам и заказам.</p>
+ </div>
+</div>
+<script src="data.js"></script>
+<script>
+var $=function(id){return document.getElementById(id)};
+function fmt(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function ago(ts){var m=Math.max(0,Math.round((Date.now()-ts)/60000));if(m<1)return 'только что';if(m<60)return m+' мин назад';var h=Math.round(m/60);if(h<24)return h+' ч назад';return Math.round(h/24)+' дн назад'}
+var catName=function(id){return QM.cats.filter(function(c){return c.id===id})[0].ru};
+$('aC').innerHTML=QM.cats.map(function(c){return '<option value="'+c.id+'">'+c.ru+'</option>'}).join('');
+function menu(){var its=QM.items(),h='';its.forEach(function(x){
+ h+='<tr><td>'+x.i+' '+x.ru[0]+'</td><td>'+catName(x.c)+'</td><td><input type="number" min="0" value="'+x.p+'" data-p="'+x.id+'"></td>'+
+ '<td><label class="sw stopsw"><input type="checkbox" data-s="'+x.id+'" '+(x.stop?'checked':'')+'><span></span></label></td>'+
+ '<td><label class="sw"><input type="checkbox" data-v="'+x.id+'" '+(x.hide?'':'checked')+'><span></span></label></td>'+
+ '<td>'+(x.id.charAt(0)==='x'?'<button class="btn r" data-d="'+x.id+'">✕</button>':'')+'</td></tr>'});
+ $('tb').innerHTML=h}
+function ovr(id,k,v){var s=QM.state();s.ov[id]=s.ov[id]||{};s.ov[id][k]=v;QM.save(s)}
+$('tb').addEventListener('change',function(e){var d=e.target.dataset;
+ if(d.p)ovr(d.p,'p',Math.max(0,+e.target.value||0));
+ if(d.s){ovr(d.s,'stop',e.target.checked?1:0)}
+ if(d.v){ovr(d.v,'hide',e.target.checked?0:1)}});
+$('tb').addEventListener('click',function(e){var id=e.target.dataset.d;if(id){var s=QM.state();s.extra=s.extra.filter(function(x){return x.id!==id});QM.save(s);menu()}});
+$('addf').addEventListener('submit',function(e){e.preventDefault();var s=QM.state(),n=$('aN').value.trim(),d=$('aD').value.trim();
+ s.extra.push({id:'x'+Date.now(),c:$('aC').value,i:'🍽️',p:+$('aP').value,tg:[],ru:[n,d],kz:[n,d],en:[n,d]});QM.save(s);$('addf').reset();menu()});
+$('reset').addEventListener('click',function(){QM.reset();menu();live();rev()});
+function live(){var s=QM.state();
+ $('calls').innerHTML=s.calls.length?s.calls.slice(0,12).map(function(c){return '<div class="card"><div class="h"><span>Стол №'+c.t+'</span><span class="tag">'+c.k+'</span></div><div class="s">'+ago(c.d)+'</div></div>'}).join(''):'<div class="empty">Пока нет вызовов. Нажмите «🔔 Позвать» в меню гостя.</div>';
+ $('orders').innerHTML=s.orders.length?s.orders.slice(0,12).map(function(o){return '<div class="card"><div class="h"><span>Заказ №'+o.no+' · стол №'+o.t+'</span><span>'+fmt(o.sum)+' ₸</span></div><div class="s">'+o.lines.join(', ')+' · '+ago(o.d)+'</div></div>'}).join(''):'<div class="empty">Пока нет заказов. Добавьте блюда в корзину в меню гостя.</div>'}
+function rev(){var s=QM.state(),r=s.reviews;$('rc').textContent=r.length;$('avg').textContent=r.length?(r.reduce(function(a,b){return a+b.r},0)/r.length).toFixed(1)+' ★':'—';
+ $('revs').innerHTML=r.length?r.map(function(x){return '<div class="card"><div class="h"><span>'+x.n+'</span><span class="star">'+'★'.repeat(x.r)+'<span style="color:#3a4352">'+'★'.repeat(5-x.r)+'</span></span></div><div class="s">'+(x.t||'Без комментария')+' · '+ago(x.d)+'</div></div>'}).join(''):'<div class="empty">Отзывов пока нет</div>'}
+$('tabs').addEventListener('click',function(e){var p=e.target.dataset.p;if(!p)return;
+ document.querySelectorAll('#tabs button').forEach(function(b){b.className=b.dataset.p===p?'on':''});
+ document.querySelectorAll('.panel').forEach(function(x){x.className='panel'+(x.id==='p_'+p?' on':'')});if(p==='live')live();if(p==='rev')rev()});
+window.addEventListener('storage',function(){live();rev()});
+menu();live();rev();
+</script>
+</body>
+</html>
