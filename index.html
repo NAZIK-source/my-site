@@ -89,6 +89,16 @@ header{position:sticky;top:0;z-index:50;background:rgba(18,22,29,.88);backdrop-f
 .card p{color:var(--mut);font-size:15px}
 .pains{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
 .pain{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:18px 20px;font-size:16px}
+.calc{max-width:760px;margin-top:30px;padding:26px}
+.cg{display:grid;gap:16px}.cg label{display:block;color:var(--mut);font-size:14px}
+.cg select{display:block;width:100%;margin-top:6px;background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:12px;font:15px Inter}
+.cg input[type=range]{display:block;width:100%;margin-top:10px;accent-color:var(--gold)}
+.cv{font-family:Montserrat;font-weight:800;font-size:26px;color:var(--gold2)}
+.cr3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.cr3 div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.cr3 small{display:block;color:var(--mut);font-size:12.5px}.cr3 strong{font-family:Montserrat;font-size:22px}
+.cn{color:var(--mut);font-size:13px;margin-bottom:16px}
+@media(max-width:520px){.cr3{grid-template-columns:1fr}}
 .alt{background:#161b23;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 /* demo */
 .demo a.card{display:block}
@@ -206,7 +216,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    <span>Bot<b>Pro</b>.kz</span>
   </a>
   <nav class="menu" aria-label="Меню">
-   <a href="#services">Услуги</a><a href="#videos">Видео</a><a href="#qr">QR-меню</a><a href="#demo">Демо</a><a href="#cases">Кейсы</a><a href="#prices">Цены</a><a href="#faq">FAQ</a>
+   <a href="#services">Услуги</a><a href="#videos">Видео</a><a href="#qr">QR-меню</a><a href="#demo">Демо</a><a href="#cases">Кейсы</a><a href="#calc">Калькулятор</a><a href="#prices">Цены</a><a href="#faq">FAQ</a>
   </nav>
   <a class="btn btn-gold" href="https://wa.me/77751810595?text=Здравствуйте!%20Хочу%20обсудить%20проект" target="_blank" rel="noopener">Написать</a>
  </div>
@@ -340,6 +350,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  </div>
 </section>
 
+<section id="calc">
+ <div class="wrap">
+  <div class="eyebrow">Калькулятор</div>
+  <h2>Сколько заявок можно получить с рекламы</h2>
+  <p class="lead">Ориентировочный расчёт. Точные цифры считаю под ваш город и запросы после короткого разговора.</p>
+  <div class="calc card">
+   <div class="cg">
+    <label>Ниша<select id="cNiche"><option value="auto">Автосервис, шиномонтаж</option><option value="med">Клиника, стоматология</option><option value="build">Строительство, ремонт</option><option value="cafe">Кафе, ресторан</option><option value="b2b">B2B, опт, производство</option></select></label>
+    <label>Бюджет на рекламу в месяц, ₸<input id="cBud" type="range" min="100000" max="1500000" step="50000" value="300000"></label>
+    <div class="cv"><span id="cBudV"></span></div>
+   </div>
+   <div class="cr3">
+    <div><small>Кликов в месяц</small><strong id="rClk">—</strong></div>
+    <div><small>Заявок в месяц</small><strong id="rLead">—</strong></div>
+    <div><small>Цена заявки</small><strong id="rCpl">—</strong></div>
+   </div>
+   <p class="cn">Это ориентир, не гарантия: зависит от города, конкуренции, предложения и сайта. Рекламный бюджет платите напрямую Google или Instagram, без моей наценки.</p>
+   <a class="btn btn-gold" href="#lead">Получить точный расчёт</a>
+  </div>
+ </div>
+</section>
+
 <section id="prices" class="alt">
  <div class="wrap">
   <div class="eyebrow">Цены</div>
@@ -351,8 +383,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    <div class="card price"><span class="badge" style="background:#2aabee;color:#fff">Новинка</span><div class="name">Бот + ИИ</div><div class="sum">400 000 ₸ <small>от</small></div><ul><li>Бот отвечает клиентам сам, 24/7</li><li>Цены и наличие из вашей базы</li><li>Черновик ответа вам на проверку</li><li>Заказы и заявки в Telegram, PDF</li></ul><a class="btn btn-line" href="#lead">Обсудить</a></div>
    <div class="card price"><div class="name">Бот на заказ</div><div class="sum">200 000 ₸ <small>от</small></div><ul><li>Отчёты, чек-листы, PDF</li><li>Уведомления и роли</li><li>Интеграция с вашими процессами</li></ul><a class="btn btn-line" href="#lead">Обсудить</a></div>
    <div class="card price"><span class="badge" style="background:#25d366;color:#08210f">WhatsApp</span><div class="name">WhatsApp-бот</div><div class="sum">150 000 ₸ <small>от</small></div><ul><li>Отвечает клиентам, принимает заявки</li><li>Передача диалога вам</li><li>Подключение WhatsApp Business API</li><li>Сопровождение от 15 000 ₸/мес</li></ul><a class="btn btn-line" href="#lead">Обсудить</a></div>
-   <div class="card price"><div class="name">Настройка рекламы</div><div class="sum">50 000 ₸ <small>от</small></div><ul><li>Instagram-таргет и Google Ads</li><li>Креативы, аудитории, аналитика</li><li>Ведение от 40 000 ₸/мес</li><li>Клики оплачиваете вы, напрямую</li></ul><a class="btn btn-line" href="#lead">Обсудить</a></div>
-   <div class="card price"><div class="name">Поддержка</div><div class="sum">20 000 ₸ <small>/мес</small></div><ul><li>Лендинг: от 20 000 ₸/мес</li><li>Магазин или сайт с ботом: по объёму</li><li>Правки, доработки, SEO</li></ul><a class="btn btn-line" href="#lead">Обсудить</a></div>
+   <div class="card price"><span class="badge" style="background:#e2bf6b;color:#181408">Заявки</span><div class="name">Заявки под ключ</div><div class="sum">200 000 ₸ <small>от</small></div><ul><li>Реклама Instagram и Google</li><li>Лендинг под заявки + бот</li><li>Первый месяц ведения включён</li><li>Дальше от 50 000 ₸/мес</li><li>Только настройка рекламы: от 50 000 ₸</li><li>Клики оплачиваете вы напрямую</li></ul><a class="btn btn-line" href="#calc">Рассчитать заявки</a></div>
+      <div class="card price"><div class="name">Поддержка</div><div class="sum">20 000 ₸ <small>/мес</small></div><ul><li>Лендинг: от 20 000 ₸/мес</li><li>Магазин или сайт с ботом: по объёму</li><li>Правки, доработки, SEO</li></ul><a class="btn btn-line" href="#lead">Обсудить</a></div>
   </div>
   <p class="pn">Точная стоимость после короткого обсуждения. Предоплата 50%.</p>
  </div>
@@ -499,6 +531,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    .finally(function(){b.disabled=false});
  });
 })();
+
+(function(){var P={auto:[250,420,.05,.09],med:[400,700,.04,.08],build:[300,550,.04,.08],cafe:[120,250,.03,.07],b2b:[350,650,.03,.07]};
+function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')}
+function calc(){var n=document.getElementById('cNiche').value,b=+document.getElementById('cBud').value,p=P[n];
+ var clMin=b/p[1],clMax=b/p[0],ldMin=clMin*p[2],ldMax=clMax*p[3];
+ document.getElementById('cBudV').textContent=fmt(b)+' ₸';
+ document.getElementById('rClk').textContent=fmt(clMin)+'–'+fmt(clMax);
+ document.getElementById('rLead').textContent=Math.max(1,Math.round(ldMin))+'–'+Math.max(2,Math.round(ldMax));
+ document.getElementById('rCpl').textContent=fmt(b/ldMax/100)*1?fmt(Math.round(b/ldMax/100)*100)+'–'+fmt(Math.round(b/ldMin/100)*100)+' ₸':'—'}
+['cNiche','cBud'].forEach(function(i){document.getElementById(i).addEventListener('input',calc)});calc()})();
 </script>
 </body>
 </html>
