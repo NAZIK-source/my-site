@@ -97,6 +97,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(18,22,29,.88);backdrop-f
 .cr3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
 .cr3 div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
 .cr3 small{display:block;color:var(--mut);font-size:12.5px}.cr3 strong{font-family:Montserrat;font-size:22px}
+.adds{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}.adds label{display:flex;gap:9px;align-items:center;color:var(--txt);cursor:pointer;font-size:14.5px}.adds input{accent-color:var(--gold);width:18px;height:18px}@media(max-width:620px){.adds{grid-template-columns:1fr}}
 .cn{color:var(--mut);font-size:13px;margin-bottom:16px}
 @media(max-width:520px){.cr3{grid-template-columns:1fr}}
 .alt{background:#161b23;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -369,6 +370,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    <p class="cn">Это ориентир, не гарантия: зависит от города, конкуренции, предложения и сайта. Рекламный бюджет платите напрямую Google или Instagram, без моей наценки.</p>
    <a class="btn btn-gold" href="#lead">Получить точный расчёт</a>
   </div>
+
+  <h3 style="font-family:Montserrat;font-size:22px;margin:46px 0 4px">Сколько стоит ваш проект</h3>
+  <p class="lead">Соберите набор, получите ориентир «от». Точную цену назову в сообщении до начала работ.</p>
+  <div class="calc card" id="cost">
+   <div class="cg">
+    <label>Что нужно<select id="kType"><option value="150000">Лендинг / сайт-визитка</option><option value="250000">Сайт до 7 страниц</option><option value="500000">Интернет-магазин</option></select></label>
+    <div class="adds">
+     <label><input type="checkbox" value="100000"> Telegram-бот (заявки, ответы)</label>
+     <label><input type="checkbox" value="150000"> WhatsApp-бот</label>
+     <label><input type="checkbox" value="30000"> Казахская версия сайта</label>
+     <label><input type="checkbox" value="80000"> Название и логотип</label>
+     <label><input type="checkbox" value="200000"> QR-меню для заведения</label>
+     <label><input type="checkbox" value="80000"> Интеграция с amoCRM</label>
+     <label><input type="checkbox" value="50000"> Настройка рекламы Instagram и Google</label>
+    </div>
+   </div>
+   <div class="cr3" style="grid-template-columns:1fr"><div><small>Ориентировочно</small><strong id="kSum">—</strong></div></div>
+   <a class="btn btn-gold" href="#lead">Получить точную цену</a>
+  </div>
  </div>
 </section>
 
@@ -396,7 +416,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <h2>Как работаем</h2>
   <div class="steps">
    <div class="step"><h3>Разговор</h3><p>Выясняем цель, задачи и бюджет в WhatsApp или Telegram. Без долгих созвонов. <b>1 день</b></p></div>
-   <div class="step"><h3>Предложение</h3><p>Присылаю цену, срок и план работ в сообщении, фиксируем до старта. <b>1 день</b></p></div>
+   <div class="step"><h3>Предложение</h3><p>Присылаю цену, срок и план работ, фиксируем до старта. Макет или демо показываю до основной оплаты. <b>1–2 дня</b></p></div>
    <div class="step"><h3>Разработка</h3><p>Страница проекта с планом и статусом. Показываю результат по ходу, вносим правки. <b>3–14 дней</b></p></div>
    <div class="step"><h3>Запуск</h3><p>Запускаю, обучаю работе с сайтом и ботом, остаюсь на связи. <b>1–2 дня</b></p></div>
   </div>
@@ -415,8 +435,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="grid4">
    <div class="card"><h3>Фиксированная цена</h3><p>Стоимость и срок фиксируем в сообщении до начала работ.</p></div>
    <div class="card"><h3>Всё принадлежит вам</h3><p>Домен, сайт, доступы и данные оформляются на вас.</p></div>
-   <div class="card"><h3>Предоплата 50%</h3><p>Остальное после показа результата и перед запуском.</p></div>
-   <div class="card"><h3>Правки после запуска</h3><p>14 дней бесплатных правок по заданию. Дальше по поддержке.</p></div>
+   <div class="card"><h3>Предоплата 50%</h3><p>Остальное после показа результата и перед запуском. Макет видите до оплаты.</p></div>
+   <div class="card"><h3>Гарантия</h3><p>Бесплатно исправляю ошибки своей работы, пока работают домен и хостинг. Плюс 14 дней правок по заданию.</p></div>
   </div>
  </div>
 </section>
@@ -448,6 +468,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <h2>Частые вопросы</h2>
   <div style="margin-top:30px">
    <details><summary>Сколько времени занимает работа?</summary><p>Сайт — 7–14 дней, бот — 3–10 дней, в зависимости от сложности. Точный срок называю в предложении.</p></details>
+   <details><summary>С чем можно интегрировать сайт и бота?</summary><p>amoCRM, Telegram и WhatsApp, Google Analytics и Метрика, МойСклад и 1С (по договорённости), онлайн-оплата через банк при наличии ИП или ТОО. Сложность и цену уточняю до начала работ.</p></details>
    <details><summary>Как проходит оплата?</summary><p>Предоплата 50% после согласования цены и срока, остальное перед запуском. Оплата переводом (Kaspi) или по счёту для ИП и ТОО.</p></details>
    <details><summary>Платите ли вы за рекламу?</summary><p>Нет. Я настраиваю и веду рекламу, а бюджет на клики вы вносите сами в рекламный кабинет Instagram (Meta) или Google. Деньги идут на рекламу, а не мне.</p></details>
    <details><summary>Можно ли сделать бота в WhatsApp?</summary><p>Да. Для этого подключается официальный WhatsApp Business API (оплачивается провайдеру отдельно, сумму назову до старта). Бот отвечает на вопросы, принимает заявки и передаёт диалог вам.</p></details>
@@ -473,7 +494,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </main>
 
 <footer>
- <div class="wrap"><div>© 2026 BotPro.kz — сайты и Telegram-боты под ключ</div><div>Алматы · Казахстан · <a href="tel:+77751810595">+7 775 181-05-95</a> · <a href="privacy.html">Политика конфиденциальности</a></div></div>
+ <div class="wrap"><div>© 2026 BotPro.kz — сайты и Telegram-боты под ключ</div><div>Алматы · Казахстан · <a href="tel:+77751810595">+7 775 181-05-95</a> · <a href="blog/">Блог</a> · <a href="privacy.html">Политика конфиденциальности</a></div></div>
 </footer>
 
 <div id="vm" role="dialog" aria-modal="true" aria-label="Просмотр видео"><button class="x" id="vx" type="button" aria-label="Закрыть">×</button><video id="vmv" controls playsinline></video><div class="vt" id="vt"></div></div>
@@ -541,6 +562,8 @@ function calc(){var n=document.getElementById('cNiche').value,b=+document.getEle
  document.getElementById('rLead').textContent=Math.max(1,Math.round(ldMin))+'–'+Math.max(2,Math.round(ldMax));
  document.getElementById('rCpl').textContent=fmt(b/ldMax/100)*1?fmt(Math.round(b/ldMax/100)*100)+'–'+fmt(Math.round(b/ldMin/100)*100)+' ₸':'—'}
 ['cNiche','cBud'].forEach(function(i){document.getElementById(i).addEventListener('input',calc)});calc()})();
+(function(){var q=function(i){return document.getElementById(i)};function f(){var t=+q('kType').value;document.querySelectorAll('#cost .adds input:checked').forEach(function(c){t+=+c.value});q('kSum').textContent='от '+t.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+' ₸'}
+q('cost').addEventListener('input',f);f()})();
 </script>
 </body>
 </html>
