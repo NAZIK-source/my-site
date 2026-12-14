@@ -495,7 +495,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    </div>
    <form id="leadForm" novalidate>
     <input type="text" name="name" placeholder="Ваше имя" autocomplete="name" required>
-    <input type="text" name="contact" placeholder="Ссылка на сайт или телефон" required>
+    <input type="text" name="contact" placeholder="Телефон, WhatsApp или Telegram" autocomplete="tel" required>
+    <input type="text" name="site" placeholder="Ссылка на сайт или Instagram (если есть)">
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn btn-gold" type="submit">Получить разбор</button>
     <p style="font-size:12.5px;color:var(--mut);margin-top:10px">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html" style="color:var(--gold2)">политикой конфиденциальности</a>.</p>
@@ -583,12 +584,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  var f=document.getElementById('leadForm'),m=document.getElementById('fmsg');
  f.addEventListener('submit',function(e){
   e.preventDefault();
-  var d=new FormData(f),name=(d.get('name')||'').trim(),contact=(d.get('contact')||'').trim();
+  var d=new FormData(f),name=(d.get('name')||'').trim(),contact=(d.get('contact')||'').trim(),site=(d.get('site')||'').trim();
   m.className='fmsg';
   if(d.get('website')){return}
   if(name.length<2||contact.length<5){m.className='fmsg err';m.textContent='Заполните имя и контакт.';return}
   var b=f.querySelector('button');b.disabled=true;m.textContent='Отправляю…';
-  fetch('lead.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,contact:contact})})
+  fetch('lead.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,contact:contact,site:site})})
    .then(function(r){return r.json()})
    .then(function(j){
      if(j.ok){m.className='fmsg ok';m.textContent='Заявка принята! Отвечу в течение дня.';f.reset()}

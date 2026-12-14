@@ -8,6 +8,7 @@ require $cfg;
 $in = json_decode(file_get_contents('php://input'), true) ?: [];
 $name = trim(strip_tags($in['name'] ?? ''));
 $contact = trim(strip_tags($in['contact'] ?? ''));
+$site = mb_substr(trim(strip_tags($in['site'] ?? '')), 0, 200);
 if (mb_strlen($name) < 2 || mb_strlen($contact) < 5 || mb_strlen($name) > 100 || mb_strlen($contact) > 200) {
   http_response_code(400); echo '{"ok":false}'; exit;
 }
@@ -16,7 +17,7 @@ $ip = $_SERVER['REMOTE_ADDR'] ?? 'x';
 $f = sys_get_temp_dir() . '/botpro_' . md5($ip);
 if (file_exists($f) && time() - filemtime($f) < 30) { http_response_code(429); echo '{"ok":false}'; exit; }
 touch($f);
-$text = "🔔 Новая заявка с BotPro.kz\n👤 " . $name . "\n📞 " . $contact . "\n🕒 " . date('d.m.Y H:i');
+$text = "🔔 Новая заявка с BotPro.kz\n👤 " . $name . "\n📞 " . $contact . ($site !== '' ? "\n🔗 " . $site : '') . "\n🕒 " . date('d.m.Y H:i');
 $ch = curl_init('https://api.telegram.org/bot' . BOT_TOKEN . '/sendMessage');
 curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10,
   CURLOPT_POSTFIELDS => ['chat_id' => CHAT_ID, 'text' => $text]]);
