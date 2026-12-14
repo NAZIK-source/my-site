@@ -52,10 +52,10 @@ h1{font-family:Montserrat;font-weight:800;font-size:22px}h1 b{color:var(--gold)}
 <div class="tabs"><button class="on" data-p="wa">💬 WhatsApp-бот</button><button data-p="ads">📈 Реклама</button></div>
 
 <div class="panel on" id="p_wa">
- <div class="phone"><div class="wh"><div class="av">А</div><div><b>Автосервис «Демо»</b><small>бот · онлайн</small></div></div>
+ <div class="phone"><div class="wh"><div class="av">А</div><div><b>Автосервис «Демо»</b><small>помощник Айдар · онлайн</small></div></div>
   <div class="chat" id="chat"></div>
   <form class="inp" id="f"><input id="in" placeholder="Сообщение" autocomplete="off"><button>➤</button></form></div>
- <div class="side"><h2>Бот отвечает за вас, 24/7</h2><p>Попробуйте сами: нажимайте кнопки или напишите «цена», «адрес», «записаться». Это пример для автосервиса, под ваш бизнес сценарий свой.</p>
+ <div class="side"><h2>Бот отвечает за вас, 24/7</h2><p>Попробуйте сами: нажимайте кнопки или напишите «цена», «адрес», «записаться». Это пример для автосервиса. У вашего помощника будет своё имя и характер, а сценарий под ваш бизнес. Работает в WhatsApp и Instagram.</p>
   <div class="note" id="own"><b>Что получает владелец</b><div id="ownT">Когда клиент оставит заявку, вам придёт сообщение здесь, с именем, услугой и временем.</div></div>
   <ul class="list"><li><b>Отвечает мгновенно</b> на частые вопросы: цены, адрес, график</li><li><b>Записывает клиента</b>: услуга, день, время, имя</li><li><b>Передаёт диалог</b> живому менеджеру, когда нужно</li><li><b>Заявки в Telegram</b> или CRM, ничего не теряется ночью</li></ul>
   <a class="cta" href="https://wa.me/77751810595?text=Здравствуйте!%20Хочу%20WhatsApp-бота%20для%20бизнеса" target="_blank" rel="noopener">Хочу такого бота</a><br><button class="reset" id="rs">↺ Начать заново</button></div>
@@ -76,7 +76,7 @@ function add(c,t){var m=document.createElement('div');m.className='m '+c;m.inner
 function btns(a){var q=document.createElement('div');q.className='qr';a.forEach(function(b){var x=document.createElement('button');x.textContent=b;x.onclick=function(){q.remove();say(b)};q.appendChild(x)});chat.appendChild(q);chat.scrollTop=chat.scrollHeight}
 function bot(t,b,d){setTimeout(function(){add('bot',t);if(b)btns(b)},d||550)}
 var MAIN=['💰 Цены','📅 Записаться','📍 Адрес и график','👤 Менеджер'];
-function start(){chat.innerHTML='';st={};step='';$('own').className='note';$('ownT').textContent='Когда клиент оставит заявку, вам придёт сообщение здесь, с именем, услугой и временем.';bot('Здравствуйте! 👋 Я бот автосервиса «Демо». Чем помочь?',MAIN,100)}
+function start(){chat.innerHTML='';st={};step='';$('own').className='note';$('ownT').textContent='Когда клиент оставит заявку, вам придёт сообщение здесь, с именем, услугой и временем.';bot('Здравствуйте! 👋 Я Айдар, помощник автосервиса «Демо». Чем помочь?',MAIN,100)}
 function say(t){add('usr',t);route(t)}
 function route(t){var l=t.toLowerCase();
  if(step==='name'){st.name=t;step='';return fin()}
