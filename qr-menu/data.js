@@ -18,7 +18,7 @@ var ITEMS=[
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
 function save(s){try{localStorage.setItem(KEY,JSON.stringify(s));return true}catch(e){return false}}
 window.QM={cats:CATS,base:ITEMS,save:save,
- state:function(){var s=load();s.ov=s.ov||{};s.extra=s.extra||[];s.calls=s.calls||[];s.orders=s.orders||[];s.reviews=s.reviews||[];
+ state:function(){var s=load();s.ov=s.ov||{};s.extra=s.extra||[];s.calls=s.calls||[];s.orders=s.orders||[];s.reviews=s.reviews||[];s.pays=s.pays||[];
   if(!s.seeded){s.seeded=1;s.reviews=[{n:'Асель',r:5,t:'Очень вкусный плов, быстро принесли. Меню по QR удобное!',d:Date.now()-86400000*2},{n:'Данияр',r:4,t:'Хорошее место, на казахском тоже есть меню.',d:Date.now()-86400000},{n:'Гость',r:5,t:'Офицант пришёл через минуту после вызова 👍',d:Date.now()-3600000*5}];save(s)}
   return s},
  items:function(){var s=this.state();return ITEMS.concat(s.extra).map(function(x){var o=s.ov[x.id]||{},y=Object.assign({},x);if(o.p!=null)y.p=o.p;if(o.stop!=null)y.stop=o.stop;if(o.hide)y.hide=1;return y})},

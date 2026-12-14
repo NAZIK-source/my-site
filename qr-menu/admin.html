@@ -66,7 +66,7 @@ td input[type=number]{width:96px;background:var(--bg);border:1px solid var(--lin
   <p style="margin-top:14px"><button class="btn r" id="reset">Сбросить демо-данные</button></p>
  </div>
 
- <div class="panel" id="p_live"><h3 style="margin-bottom:10px;font-family:Montserrat">🔔 Вызовы официанта</h3><div id="calls"></div><h3 style="margin:22px 0 10px;font-family:Montserrat">🛒 Заказы</h3><div id="orders"></div></div>
+ <div class="panel" id="p_live"><h3 style="margin-bottom:10px;font-family:Montserrat">🔔 Вызовы официанта</h3><div id="calls"></div><h3 style="margin:22px 0 10px;font-family:Montserrat">💳 Оплаты по QR</h3><div id="pays"></div><h3 style="margin:22px 0 10px;font-family:Montserrat">🛒 Заказы</h3><div id="orders"></div></div>
  <div class="panel" id="p_rev"><div class="stats" style="grid-template-columns:repeat(2,1fr);max-width:420px"><div class="st"><small>Средняя оценка</small><strong id="avg">—</strong></div><div class="st"><small>Отзывов</small><strong id="rc">0</strong></div></div><div id="revs"></div></div>
  <div class="panel" id="p_stat">
   <div class="stats"><div class="st"><small>Сканов QR за неделю</small><strong>1 248</strong></div><div class="st"><small>Просмотров меню</small><strong>3 906</strong></div><div class="st"><small>Вызовов официанта</small><strong>214</strong></div><div class="st"><small>Заказов с телефона</small><strong>167</strong></div></div>
@@ -98,7 +98,8 @@ $('addf').addEventListener('submit',function(e){e.preventDefault();var s=QM.stat
 $('reset').addEventListener('click',function(){QM.reset();menu();live();rev()});
 function live(){var s=QM.state();
  $('calls').innerHTML=s.calls.length?s.calls.slice(0,12).map(function(c){return '<div class="card"><div class="h"><span>Стол №'+c.t+'</span><span class="tag">'+c.k+'</span></div><div class="s">'+ago(c.d)+'</div></div>'}).join(''):'<div class="empty">Пока нет вызовов. Нажмите «🔔 Позвать» в меню гостя.</div>';
- $('orders').innerHTML=s.orders.length?s.orders.slice(0,12).map(function(o){return '<div class="card"><div class="h"><span>Заказ №'+o.no+' · стол №'+o.t+'</span><span>'+fmt(o.sum)+' ₸</span></div><div class="s">'+o.lines.join(', ')+' · '+ago(o.d)+'</div></div>'}).join(''):'<div class="empty">Пока нет заказов. Добавьте блюда в корзину в меню гостя.</div>'}
+ $('pays').innerHTML=s.pays.length?s.pays.slice(0,12).map(function(c){return '<div class="card"><div class="h"><span>Стол №'+c.t+'</span><span class="tag" style="background:rgba(62,207,142,.15);color:var(--ok)">Оплачено '+fmt(c.sum+c.tip)+' ₸</span></div><div class="s">Счёт '+fmt(c.sum)+' ₸'+(c.tip?' + чаевые '+fmt(c.tip)+' ₸':'')+' · '+ago(c.d)+'</div></div>'}).join(''):'<div class="empty">Оплат пока нет. В меню гостя: «💳 Счёт» → оплата по QR.</div>';
+ $('orders').innerHTML=s.orders.length?s.orders.slice(0,12).map(function(o){return '<div class="card"><div class="h"><span>Заказ №'+o.no+' · стол №'+o.t+(o.paid?' · оплачен':'')+'</span><span>'+fmt(o.sum)+' ₸</span></div><div class="s">'+o.lines.join(', ')+' · '+ago(o.d)+'</div></div>'}).join(''):'<div class="empty">Пока нет заказов. Добавьте блюда в корзину в меню гостя.</div>'}
 function rev(){var s=QM.state(),r=s.reviews;$('rc').textContent=r.length;$('avg').textContent=r.length?(r.reduce(function(a,b){return a+b.r},0)/r.length).toFixed(1)+' ★':'—';
  $('revs').innerHTML=r.length?r.map(function(x){return '<div class="card"><div class="h"><span>'+x.n+'</span><span class="star">'+'★'.repeat(x.r)+'<span style="color:#3a4352">'+'★'.repeat(5-x.r)+'</span></span></div><div class="s">'+(x.t||'Без комментария')+' · '+ago(x.d)+'</div></div>'}).join(''):'<div class="empty">Отзывов пока нет</div>'}
 $('tabs').addEventListener('click',function(e){var p=e.target.dataset.p;if(!p)return;
