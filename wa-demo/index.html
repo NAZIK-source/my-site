@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Демо WhatsApp-бота и рекламы — BotPro.kz</title><meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12161d;--card:#1c222c;--line:#2c3441;--txt:#eef1f6;--mut:#9aa6b8;--gold:#c9a24a;--gold2:#e2bf6b;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
+.wrap{max-width:1040px;margin:0 auto;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+h1{font-family:Montserrat;font-weight:800;font-size:22px}h1 b{color:var(--gold)}
+.top a,.tabs button{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:9px 14px;border-radius:10px;font:600 14px Inter;text-decoration:none;cursor:pointer}
+.tabs{display:flex;gap:8px;margin-bottom:18px}.tabs button.on{background:var(--gold);color:#181408;border-color:transparent}
+.panel{display:none}.panel.on{display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start}
+.phone{width:380px;height:680px;border-radius:34px;border:3px solid var(--line);background:#0b141a;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.wh{background:#1f2c34;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#e2bf6b,#c9a24a);display:flex;align-items:center;justify-content:center;font-weight:800;color:#181408;font-family:Montserrat}
+.wh b{font-size:15.5px;display:block}.wh small{color:#8696a0;font-size:12px}
+.chat{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px;background:#0b141a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='6' cy='6' r='1.2' fill='%23ffffff' fill-opacity='.04'/%3E%3C/svg%3E")}
+.m{max-width:84%;padding:8px 11px;border-radius:10px;font-size:14.5px;line-height:1.4;white-space:pre-wrap;animation:in .25s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.bot{background:#202c33;align-self:flex-start;border-top-left-radius:2px}
+.usr{background:#005c4b;align-self:flex-end;border-top-right-radius:2px}
+.t{display:block;text-align:right;color:#8696a0;font-size:10.5px;margin-top:2px}
+.qr{display:flex;flex-direction:column;gap:5px;align-self:flex-start;max-width:84%;width:84%}
+.qr button{background:#202c33;border:0;color:#53bdeb;font:600 14px Inter;padding:10px;border-radius:10px;cursor:pointer;text-align:center}
+.qr button:active{background:#2a3942}
+.inp{background:#1f2c34;padding:9px 10px;display:flex;gap:8px}
+.inp input{flex:1;background:#2a3942;border:0;border-radius:20px;padding:10px 14px;color:var(--txt);font:14.5px Inter;outline:0}
+.inp button{width:40px;height:40px;border-radius:50%;border:0;background:var(--wa);color:#08210f;font-size:18px;cursor:pointer}
+.side h2{font-family:Montserrat;font-size:20px;margin-bottom:6px}.side p{color:var(--mut);margin-bottom:14px;font-size:15px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;font-size:14.5px}
+.note b{color:var(--gold2)}
+#own{opacity:.35;transition:.4s;border-color:var(--gold)}#own.on{opacity:1}
+.list{list-style:none}.list li{padding:8px 0 8px 26px;position:relative;color:var(--mut);border-bottom:1px dashed var(--line);font-size:15px}.list li:before{content:"✓";position:absolute;left:0;color:var(--wa);font-weight:800}.list b{color:var(--txt)}
+.cta{display:inline-block;margin-top:14px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#181408;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none}
+.reset{background:none;border:1px solid var(--line);color:var(--mut);padding:8px 12px;border-radius:9px;font:13px Inter;cursor:pointer;margin-top:10px}
+.ad{background:#fff;color:#111;border-radius:14px;width:340px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.ad .h{display:flex;gap:9px;align-items:center;padding:10px 12px;font-size:13.5px}.ad .h i{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#e2bf6b,#c9a24a);display:block}
+.ad .h small{display:block;color:#777;font-size:11.5px}
+.ad .img{height:230px;background:linear-gradient(135deg,#1d2430,#2b2a22);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:16px}
+.ad .img b{font-family:Montserrat;font-size:25px;line-height:1.2}.ad .img b span{color:#e2bf6b}.ad .img small{margin-top:8px;color:#cfd6e2}
+.ad .f{display:flex;justify-content:space-between;align-items:center;background:#eef1f6;padding:10px 12px;font-size:13px}
+.ad .f a{background:#25d366;color:#08210f;font-weight:700;padding:8px 12px;border-radius:8px;text-decoration:none}
+.g{background:#fff;color:#202124;border-radius:14px;width:340px;padding:14px;margin-top:16px;box-shadow:0 20px 50px rgba(0,0,0,.4);font-size:14px}
+.g .s{font-size:12px;color:#202124}.g .s em{font-style:normal;border:1px solid #202124;border-radius:4px;padding:0 4px;font-size:11px;margin-right:6px}
+.g h4{color:#1a0dab;font-weight:500;font-size:18px;margin:3px 0}.g p{color:#4d5156;font-size:13.5px}
+@media(max-width:900px){.panel.on{grid-template-columns:1fr}.phone{width:100%;max-width:380px;margin:0 auto}.ad,.g{width:100%;max-width:380px}}
+</style></head><body><div class="wrap">
+<div class="top"><h1>Демо · <b>BotPro</b></h1><a href="../#demo">← На сайт</a></div>
+<div class="tabs"><button class="on" data-p="wa">💬 WhatsApp-бот</button><button data-p="ads">📈 Реклама</button></div>
+
+<div class="panel on" id="p_wa">
+ <div class="phone"><div class="wh"><div class="av">А</div><div><b>Автосервис «Демо»</b><small>бот · онлайн</small></div></div>
+  <div class="chat" id="chat"></div>
+  <form class="inp" id="f"><input id="in" placeholder="Сообщение" autocomplete="off"><button>➤</button></form></div>
+ <div class="side"><h2>Бот отвечает за вас, 24/7</h2><p>Попробуйте сами: нажимайте кнопки или напишите «цена», «адрес», «записаться». Это пример для автосервиса, под ваш бизнес сценарий свой.</p>
+  <div class="note" id="own"><b>Что получает владелец</b><div id="ownT">Когда клиент оставит заявку, вам придёт сообщение здесь, с именем, услугой и временем.</div></div>
+  <ul class="list"><li><b>Отвечает мгновенно</b> на частые вопросы: цены, адрес, график</li><li><b>Записывает клиента</b>: услуга, день, время, имя</li><li><b>Передаёт диалог</b> живому менеджеру, когда нужно</li><li><b>Заявки в Telegram</b> или CRM, ничего не теряется ночью</li></ul>
+  <a class="cta" href="https://wa.me/77751810595?text=Здравствуйте!%20Хочу%20WhatsApp-бота%20для%20бизнеса" target="_blank" rel="noopener">Хочу такого бота</a><br><button class="reset" id="rs">↺ Начать заново</button></div>
+</div>
+
+<div class="panel" id="p_ads">
+ <div><div class="ad"><div class="h"><i></i><div><b>Автосервис «Демо»</b><small>Реклама · Алматы</small></div></div><div class="img"><b>Диагностика авто<br><span>за 5 000 ₸</span></b><small>Запишитесь сегодня, мест мало</small></div><div class="f"><span>Написать в WhatsApp</span><a href="#">Написать</a></div></div>
+ <div class="g"><div class="s"><em>Реклама</em>demo-servis.kz</div><h4>Автосервис в Алматы · Диагностика от 5 000 ₸</h4><p>Ремонт ходовой, масло, диагностика. Запись за 1 минуту в WhatsApp. Гарантия на работы.</p></div></div>
+ <div class="side"><h2>Реклама, которая приводит в WhatsApp</h2><p>Настраиваю Instagram-таргет и Google Ads так, чтобы клиент нажимал кнопку и сразу попадал к боту, а не просто смотрел сайт.</p>
+  <ul class="list"><li><b>Креативы и тексты</b> под вашу услугу и город</li><li><b>Аудитории и ключевые слова</b>: показываем тем, кто ищет сейчас</li><li><b>Заявки сразу в WhatsApp</b> и в Telegram владельцу</li><li><b>Аналитика</b>: сколько обращений и по какой цене</li><li><b>Бюджет на клики платите вы</b> напрямую в Instagram (Meta) или Google. Я беру только за настройку и ведение</li></ul>
+  <a class="cta" href="https://wa.me/77751810595?text=Здравствуйте!%20Хочу%20настроить%20рекламу" target="_blank" rel="noopener">Обсудить рекламу</a></div>
+</div>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)},chat=$('chat'),st={},step='';
+function tm(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function add(c,t){var m=document.createElement('div');m.className='m '+c;m.innerHTML=t.replace(/\n/g,'<br>')+'<span class="t">'+tm()+'</span>';chat.appendChild(m);chat.scrollTop=chat.scrollHeight}
+function btns(a){var q=document.createElement('div');q.className='qr';a.forEach(function(b){var x=document.createElement('button');x.textContent=b;x.onclick=function(){q.remove();say(b)};q.appendChild(x)});chat.appendChild(q);chat.scrollTop=chat.scrollHeight}
+function bot(t,b,d){setTimeout(function(){add('bot',t);if(b)btns(b)},d||550)}
+var MAIN=['💰 Цены','📅 Записаться','📍 Адрес и график','👤 Менеджер'];
+function start(){chat.innerHTML='';st={};step='';$('own').className='note';$('ownT').textContent='Когда клиент оставит заявку, вам придёт сообщение здесь, с именем, услугой и временем.';bot('Здравствуйте! 👋 Я бот автосервиса «Демо». Чем помочь?',MAIN,100)}
+function say(t){add('usr',t);route(t)}
+function route(t){var l=t.toLowerCase();
+ if(step==='name'){st.name=t;step='';return fin()}
+ if(step==='phone'){st.phone=t;step='';return fin()}
+ if(/цен|стоим|сколько|прайс/.test(l))return bot('Наши цены:\n• Диагностика ходовой: 5 000 ₸\n• Замена масла: от 8 000 ₸\n• Развал-схождение: 12 000 ₸\n• Компьютерная диагностика: 6 000 ₸',['📅 Записаться','📍 Адрес и график','👤 Менеджер']);
+ if(/адрес|график|где|время работ|работаете/.test(l))return bot('📍 Алматы, ул. Примерная, 12\n🕘 Ежедневно 09:00–20:00\nПарковка бесплатная.',['💰 Цены','📅 Записаться','👤 Менеджер']);
+ if(/менедж|человек|оператор|позвон/.test(l)){$('own').className='note on';$('ownT').innerHTML='🔔 Клиент просит живого менеджера.<br>Диалог передан вам, бот замолчал.';return bot('Передал диалог менеджеру. Он ответит в течение нескольких минут 🙌')}
+ if(/запис|записат|заявк/.test(l)){step='svc';return bot('На какую услугу записать?',['Диагностика','Замена масла','Развал-схождение'])}
+ if(step==='svc'||/диагност|масл|развал/.test(l)){st.svc=t;step='day';return bot('Когда удобно?',['Сегодня','Завтра','Послезавтра'])}
+ if(step==='day'||/сегодня|завтра/.test(l)){st.day=t;step='time';return bot('Выберите время:',['10:00','13:00','16:00','18:00'])}
+ if(step==='time'||/^\d{1,2}:\d\d$/.test(l)){st.time=t;step='name';return bot('Как вас зовут?')}
+ bot('Я могу подсказать цены, адрес или записать вас. Выберите вариант 👇',MAIN)}
+function fin(){if(!st.name)return;if(!st.phone){step='phone';return bot('И номер телефона для подтверждения:')}
+ bot('Готово ✅\n'+st.svc+', '+st.day.toLowerCase()+' в '+st.time+'.\nИмя: '+st.name+'\nМенеджер подтвердит запись. Ждём вас!',['🔁 Записать ещё','💰 Цены']);
+ $('own').className='note on';$('ownT').innerHTML='🔔 <b>Новая запись</b><br>'+st.name+', '+st.phone+'<br>'+st.svc+', '+st.day.toLowerCase()+' '+st.time}
+$('f').onsubmit=function(e){e.preventDefault();var v=$('in').value.trim();if(!v)return;$('in').value='';say(v)};
+$('rs').onclick=start;start();
+if(location.hash==='#ads'){document.querySelectorAll('.tabs button').forEach(function(b){b.className=b.dataset.p==='ads'?'on':''});$('p_wa').className='panel';$('p_ads').className='panel on'}
+document.querySelector('.tabs').onclick=function(e){var p=e.target.dataset.p;if(!p)return;document.querySelectorAll('.tabs button').forEach(function(b){b.className=b.dataset.p===p?'on':''});['wa','ads'].forEach(function(k){$('p_'+k).className='panel'+(k===p?' on':'')})};
+</script></body></html>
