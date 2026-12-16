@@ -56,6 +56,10 @@ h2{font-size:clamp(26px,4vw,38px);font-weight:700;margin-bottom:14px}
 .btn-line{border-color:var(--line);background:var(--card)}
 .btn-line:hover{border-color:var(--gold);transform:translateY(-2px)}
 /* header */
+.tick{background:#0d1015;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.tick .wrap{display:flex;justify-content:flex-end;gap:16px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
+.tick b{color:#eef1f6;font-weight:600}.tick .up{color:#e07a6a}.tick .dn{color:#5fc98a}
+@media(max-width:600px){.tick .wrap{justify-content:center;gap:10px;font-size:12px}}
 header{position:sticky;top:0;z-index:50;background:rgba(18,22,29,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
 .logo{display:flex;align-items:center;gap:10px;font-family:Montserrat;font-weight:800;font-size:21px}
@@ -215,6 +219,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </head>
 <body>
 
+<div class="tick" id="tick" aria-label="Курс валют и погода"><div class="wrap"><span id="fx"></span><span id="wx"></span></div></div>
 <header>
  <div class="wrap nav">
   <a href="#" class="logo" aria-label="BotPro.kz">
@@ -647,6 +652,22 @@ function calc(){var n=document.getElementById('cNiche').value,b=+document.getEle
 ['cNiche','cBud'].forEach(function(i){document.getElementById(i).addEventListener('input',calc)});calc()})();
 (function(){var q=function(i){return document.getElementById(i)};function f(){var t=+q('kType').value;document.querySelectorAll('#cost .adds input:checked').forEach(function(c){t+=+c.value});q('kSum').textContent='от '+t.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+' ₸'}
 q('cost').addEventListener('input',f);f()})();
+</script>
+<script>
+(function(){
+ var fx=document.getElementById('fx'),wx=document.getElementById('wx'),tick=document.getElementById('tick');
+ function fmt(n){return n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})}
+ fetch('/rates.php').then(function(r){return r.json()}).then(function(d){
+  var h='';['USD','EUR','RUB'].forEach(function(c){var v=d[c];if(!v)return;
+   h+=(h?' · ':'')+c+' <b>'+fmt(v.rate)+'</b> <span class="'+(v.change>0?'up':'dn')+'">'+(v.change>0?'▲':'▼')+'</span>'});
+  if(h)fx.innerHTML=h+' ₸';
+ }).catch(function(){});
+ var W={0:'ясно',1:'малооблачно',2:'облачно',3:'пасмурно',45:'туман',48:'туман',51:'морось',53:'морось',55:'морось',61:'дождь',63:'дождь',65:'ливень',71:'снег',73:'снег',75:'сильный снег',80:'ливень',81:'ливень',82:'ливень',95:'гроза'};
+ fetch('https://api.open-meteo.com/v1/forecast?latitude=43.25&longitude=76.95&current=temperature_2m,weather_code&timezone=Asia%2FAlmaty').then(function(r){return r.json()}).then(function(d){
+  var c=d.current,t=Math.round(c.temperature_2m);
+  wx.innerHTML='Алматы <b>'+(t>0?'+':'')+t+'°C</b> '+(W[c.weather_code]||'');
+ }).catch(function(){});
+})();
 </script>
 </body>
 </html>
