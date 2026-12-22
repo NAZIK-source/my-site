@@ -126,6 +126,13 @@ header{position:sticky;top:0;z-index:50;background:rgba(18,22,29,.88);backdrop-f
 .case .meta{color:var(--gold);font-size:13px;font-weight:600;margin-bottom:10px}
 .case p{color:var(--mut);font-size:14.5px;margin-bottom:6px}
 .case p b{color:var(--txt);font-weight:600}
+.case.feat{grid-column:1/-1;flex-direction:row}
+.case.feat .vis{height:auto;min-height:260px;flex:0 0 300px;background:linear-gradient(135deg,#1c222c,#0f1319)}
+.case.feat .body{flex:1}
+.case.feat ul{margin:8px 0 6px 18px;color:var(--mut);font-size:14.5px}
+.case.feat li{margin-bottom:4px}.case.feat li b{color:var(--txt);font-weight:600}
+.case.feat .lnk{margin-right:18px}
+@media(max-width:800px){.case.feat{flex-direction:column}.case.feat .vis{flex:none;min-height:150px}}
 .case .lnk{display:inline-block;margin-top:10px;color:var(--gold);font-weight:600;font-size:14px}
 .vgrid{grid-template-columns:repeat(2,1fr)}
 .vcard{padding:0;overflow:hidden}
@@ -419,6 +426,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <h2>Реальные проекты</h2>
   <p class="lead">От идеи и названия до работающего сайта и бота.</p>
   <div class="grid3">
+   <article class="card case feat"><div class="vis text">TAXIRENT.KZ</div><div class="body"><h3>TaxiRent.kz</h3><div class="meta">Сайт · Telegram-бот · канал · WhatsApp · автоматизации</div><p><b>Задача:</b> собрать в одном месте предложения аренды авто для работы в такси: раньше они были разбросаны по объявлениям, а водителю приходилось искать вручную.</p><p><b>Сделано:</b></p><ul>
+<li><b>Сайт:</b> каталог и карточки объявлений, фильтры по городу, цене, марке и условиям аренды, калькуляторы, адаптив под телефон.</li>
+<li><b>Telegram-бот:</b> подача объявления прямо в чате, модерация перед публикацией.</li>
+<li><b>Telegram-канал:</b> одобренные объявления публикуются автоматически.</li>
+<li><b>Единая база:</b> сайт, бот и канал работают с одними данными, без дублей.</li>
+<li><b>WhatsApp Business:</b> подключён к админ-панели для работы с обращениями.</li>
+<li><b>Соцсети:</b> публикации в Instagram и Threads через официальные API по команде владельца.</li>
+<li><b>Android-приложение:</b> в разработке на тех же данных.</li></ul>
+<a class="lnk" href="https://taxirent.kz" target="_blank" rel="noopener">Открыть сайт →</a><a class="lnk" href="https://t.me/TaxiRent_kz_bot" target="_blank" rel="noopener">Telegram-бот →</a><a class="lnk" href="https://t.me/TaxiRent_kz" target="_blank" rel="noopener">Канал →</a></div></article>
    <article class="card case"><div class="vis logo"><img src="assets/logo-aquaprice.jpg" alt="Логотип AquaPrice" loading="lazy" width="1002" height="200"></div><div class="body"><h3>AquaPrice.kz</h3><div class="meta">Название · логотип · магазин · бот</div><p><b>Задача:</b> запустить интернет-магазин сантехники с нуля.</p><p><b>Сделано:</b> бренд, каталог, SEO, Telegram-бот.</p><a class="lnk" href="https://aquaprice.kz" target="_blank" rel="noopener">Открыть сайт →</a></div></article>
    <article class="card case"><div class="vis logo"><img src="assets/logo-stroyprice.jpg" alt="Логотип StroyPrice" loading="lazy" width="434" height="205"></div><div class="body"><h3>StroyPrice.kz</h3><div class="meta">Название · логотип · сайт</div><p><b>Задача:</b> каталог сухих смесей, красок и лаков.</p><p><b>Сделано:</b> фирменный стиль и сайт под продажи.</p><a class="lnk" href="https://stroyprice.kz" target="_blank" rel="noopener">Открыть сайт →</a></div></article>
    <article class="card case"><div class="vis"><img src="assets/case-kttron-bot.jpg" alt="Telegram-бот КТ ТРОН Казахстан — контакты и заявка" loading="lazy" width="760" height="741"></div><div class="body"><h3>Kttron.kz</h3><div class="meta">Сайт + бот заявок</div><p><b>Задача:</b> сайт официального дилера гидроизоляции и приём заявок.</p><p><b>Сделано:</b> SEO-сайт, бот с контактами и формой заявки.</p><a class="lnk" href="https://kttron.kz" target="_blank" rel="noopener">Открыть сайт →</a></div></article>
