@@ -133,6 +133,9 @@ header{position:sticky;top:0;z-index:50;background:rgba(18,22,29,.88);backdrop-f
 .case.feat li{margin-bottom:4px}.case.feat li b{color:var(--txt);font-weight:600}
 .case.feat .lnk{margin-right:18px}
 @media(max-width:800px){.case.feat{flex-direction:column}.case.feat .vis{flex:none;min-height:150px}}
+.case .vis.trlogo{gap:14px;padding:20px;background:#0f1319}
+.case .vis.trlogo img{width:64px;height:64px;object-fit:cover;border-radius:16px;flex:none}
+.case .vis.trlogo span{font-family:Montserrat;font-weight:700;font-size:30px;color:#eef1f6}
 .case .lnk{display:inline-block;margin-top:10px;color:var(--gold);font-weight:600;font-size:14px}
 .vgrid{grid-template-columns:repeat(2,1fr)}
 .vcard{padding:0;overflow:hidden}
@@ -426,7 +429,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <h2>Реальные проекты</h2>
   <p class="lead">От идеи и названия до работающего сайта и бота.</p>
   <div class="grid3">
-   <article class="card case feat"><div class="vis logo"><img src="assets/logo-taxirent.jpg" alt="Логотип TaxiRent" loading="lazy" width="512" height="512"></div><div class="body"><h3>TaxiRent.kz</h3><div class="meta">Сайт · Telegram-бот · канал · WhatsApp · автоматизации</div><p><b>Задача:</b> собрать в одном месте предложения аренды авто для работы в такси: раньше они были разбросаны по объявлениям, а водителю приходилось искать вручную.</p><p><b>Сделано:</b></p><ul>
+   <article class="card case feat"><div class="vis trlogo"><img src="assets/logo-taxirent.jpg" alt="Логотип TaxiRent" loading="lazy" width="64" height="64"><span>TaxiRent</span></div><div class="body"><h3>TaxiRent.kz</h3><div class="meta">Сайт · Telegram-бот · канал · WhatsApp · автоматизации</div><p><b>Задача:</b> собрать в одном месте предложения аренды авто для работы в такси: раньше они были разбросаны по объявлениям, а водителю приходилось искать вручную.</p><p><b>Сделано:</b></p><ul>
 <li><b>Сайт:</b> каталог и карточки объявлений, фильтры по городу, цене, марке и условиям аренды, калькуляторы, адаптив под телефон.</li>
 <li><b>Telegram-бот:</b> подача объявления прямо в чате, модерация перед публикацией.</li>
 <li><b>Telegram-канал:</b> одобренные объявления публикуются автоматически.</li>
