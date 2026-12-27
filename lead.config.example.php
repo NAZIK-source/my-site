@@ -6,3 +6,6 @@ define('CHAT_ID',   '123456789');       // ваш chat_id (узнать у @user
 // define('GEMINI_API_KEY', '');
 // define('GEMINI_MODEL', 'gemini-3.8-flash'); // необязательно
 // define('CHAT_DAY_LIMIT', 300);                   // потолок ИИ-сообщений в сутки на весь сайт
+// Claude (платный, быстрее и стабильнее): ключ из console.anthropic.com. Если задан, используется первым
+// define('ANTHROPIC_API_KEY', '');
+// define('ANTHROPIC_MODEL', 'claude-haiku-5-5');

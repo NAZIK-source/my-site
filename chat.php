@@ -7,7 +7,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') out(['fallback' => true], 405);
 $cfg = __DIR__ . '/lead.config.php';
 if (!file_exists($cfg)) out(['fallback' => true]);
 require $cfg;
-if (!defined('GEMINI_API_KEY') || GEMINI_API_KEY === '') out(['fallback' => true]);
+$hasClaude = defined('ANTHROPIC_API_KEY') && ANTHROPIC_API_KEY !== '';
+$hasGemini = defined('GEMINI_API_KEY') && GEMINI_API_KEY !== '';
+if (!$hasClaude && !$hasGemini) out(['fallback' => true]);
 
 $in = json_decode(file_get_contents('php://input'), true) ?: [];
 $msgs = [];
@@ -74,30 +76,39 @@ $SYSTEM = <<<'TXT'
 Рекомендованный пакет: …
 TXT;
 
-$contents = [];
-foreach ($msgs as $m) $contents[] = ['role' => $m['role'], 'parts' => [['text' => $m['text']]]];
-$models = defined('GEMINI_MODEL') ? [GEMINI_MODEL] : ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash'];
-$base = defined('GEMINI_BASE') ? GEMINI_BASE : 'https://generativelanguage.googleapis.com/v1beta/models/';
-function mkbody($system, $contents, $think) {
-  $gc = ['maxOutputTokens' => 1500, 'temperature' => 0.4];
-  if ($think) $gc['thinkingConfig'] = ['thinkingLevel' => 'low']; // быстрые ответы без долгих размышлений
-  return json_encode(['systemInstruction' => ['parts' => [['text' => $system]]], 'contents' => $contents, 'generationConfig' => $gc], JSON_UNESCAPED_UNICODE);
-}
 $reply = '';
 $deadline = microtime(true) + 14;   // общий потолок ожидания ИИ, потом сценарий
-foreach ($models as $model) {
-  foreach ([true, false] as $think) {
-    $left = $deadline - microtime(true); if ($left < 2) break 2;           // если модель не знает thinkingLevel (400), повторяем без него
+function logerr($limDir, $msg) { @file_put_contents($limDir . '/err.log', date('c') . ' ' . $msg . "\n", FILE_APPEND | LOCK_EX); }
+
+if ($hasClaude) {                    // Claude (платный API, быстрый и стабильный)
+  $cm = [];
+  foreach ($msgs as $m) $cm[] = ['role' => $m['role'] === 'model' ? 'assistant' : 'user', 'content' => $m['text']];
+  $model = defined('ANTHROPIC_MODEL') ? ANTHROPIC_MODEL : 'claude-haiku-5-5';
+  $base = defined('ANTHROPIC_BASE') ? ANTHROPIC_BASE : 'https://api.anthropic.com/v1/messages';
+  $ch = curl_init($base);
+  curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 14,
+    CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'x-api-key: ' . ANTHROPIC_API_KEY, 'anthropic-version: 2023-06-01'],
+    CURLOPT_POSTFIELDS => json_encode(['model' => $model, 'max_tokens' => 600, 'temperature' => 0.4, 'system' => $SYSTEM, 'messages' => $cm], JSON_UNESCAPED_UNICODE)]);
+  $res = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); $cerr = curl_error($ch); curl_close($ch);
+  if ($code === 200 && ($j = json_decode($res, true))) $reply = trim((string)($j['content'][0]['text'] ?? ''));
+  if ($reply === '') logerr($limDir, "claude $model http=$code $cerr " . mb_substr((string)$res, 0, 300));
+}
+
+if ($reply === '' && $hasGemini) {   // запасной вариант: Gemini
+  $contents = [];
+  foreach ($msgs as $m) $contents[] = ['role' => $m['role'], 'parts' => [['text' => $m['text']]]];
+  $models = defined('GEMINI_MODEL') ? [GEMINI_MODEL] : ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash'];
+  $base = defined('GEMINI_BASE') ? GEMINI_BASE : 'https://generativelanguage.googleapis.com/v1beta/models/';
+  foreach ($models as $model) {
+    $left = $deadline - microtime(true); if ($left < 2) break;
+    $body = json_encode(['systemInstruction' => ['parts' => [['text' => $SYSTEM]]], 'contents' => $contents,
+      'generationConfig' => ['maxOutputTokens' => 1500, 'temperature' => 0.4]], JSON_UNESCAPED_UNICODE);
     $ch = curl_init($base . $model . ':generateContent');
     curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => max(2, min(10, (int)$left)),
-      CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'x-goog-api-key: ' . GEMINI_API_KEY], CURLOPT_POSTFIELDS => mkbody($SYSTEM, $contents, $think)]);
+      CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'x-goog-api-key: ' . GEMINI_API_KEY], CURLOPT_POSTFIELDS => $body]);
     $res = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); $cerr = curl_error($ch); curl_close($ch);
-    if ($code === 200 && ($j = json_decode($res, true))) {
-      $reply = trim((string)($j['candidates'][0]['content']['parts'][0]['text'] ?? ''));
-      if ($reply !== '') break 2;
-    }
-    @file_put_contents($limDir . '/err.log', date('c') . " $model think=" . (int)$think . " http=$code $cerr " . mb_substr((string)$res, 0, 300) . "\n", FILE_APPEND | LOCK_EX);
-    if ($code !== 400) break;                   // 400 -> пробуем без thinking; иное -> следующая модель
+    if ($code === 200 && ($j = json_decode($res, true))) { $reply = trim((string)($j['candidates'][0]['content']['parts'][0]['text'] ?? '')); if ($reply !== '') break; }
+    logerr($limDir, "gemini $model http=$code $cerr " . mb_substr((string)$res, 0, 200));
   }
 }
 if ($reply === '') out(['fallback' => true]);
