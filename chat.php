@@ -76,25 +76,27 @@ TXT;
 
 $contents = [];
 foreach ($msgs as $m) $contents[] = ['role' => $m['role'], 'parts' => [['text' => $m['text']]]];
-$body = json_encode([
-  'systemInstruction' => ['parts' => [['text' => $SYSTEM]]],
-  'contents' => $contents,
-  'generationConfig' => ['maxOutputTokens' => 600, 'temperature' => 0.4],
-], JSON_UNESCAPED_UNICODE);
-
 $models = defined('GEMINI_MODEL') ? [GEMINI_MODEL] : ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash'];
 $base = defined('GEMINI_BASE') ? GEMINI_BASE : 'https://generativelanguage.googleapis.com/v1beta/models/';
+function mkbody($system, $contents, $think) {
+  $gc = ['maxOutputTokens' => 1500, 'temperature' => 0.4];
+  if ($think) $gc['thinkingConfig'] = ['thinkingLevel' => 'low']; // быстрые ответы без долгих размышлений
+  return json_encode(['systemInstruction' => ['parts' => [['text' => $system]]], 'contents' => $contents, 'generationConfig' => $gc], JSON_UNESCAPED_UNICODE);
+}
 $reply = '';
 foreach ($models as $model) {
-  $ch = curl_init($base . $model . ':generateContent');
-  curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20,
-    CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'x-goog-api-key: ' . GEMINI_API_KEY], CURLOPT_POSTFIELDS => $body]);
-  $res = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
-  if ($code === 200 && ($j = json_decode($res, true))) {
-    $reply = trim((string)($j['candidates'][0]['content']['parts'][0]['text'] ?? ''));
-    if ($reply !== '') break;
+  foreach ([true, false] as $think) {           // если модель не знает thinkingLevel (400), повторяем без него
+    $ch = curl_init($base . $model . ':generateContent');
+    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 25,
+      CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'x-goog-api-key: ' . GEMINI_API_KEY], CURLOPT_POSTFIELDS => mkbody($SYSTEM, $contents, $think)]);
+    $res = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); $cerr = curl_error($ch); curl_close($ch);
+    if ($code === 200 && ($j = json_decode($res, true))) {
+      $reply = trim((string)($j['candidates'][0]['content']['parts'][0]['text'] ?? ''));
+      if ($reply !== '') break 2;
+    }
+    @file_put_contents($limDir . '/err.log', date('c') . " $model think=" . (int)$think . " http=$code $cerr " . mb_substr((string)$res, 0, 300) . "\n", FILE_APPEND | LOCK_EX);
+    if ($code !== 400) break;                   // 400 -> пробуем без thinking; иное -> следующая модель
   }
-  if ($code !== 404) break; // другая модель нужна только если эта не найдена
 }
 if ($reply === '') out(['fallback' => true]);
 
