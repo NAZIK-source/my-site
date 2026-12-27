@@ -82,7 +82,7 @@ $body = json_encode([
   'generationConfig' => ['maxOutputTokens' => 600, 'temperature' => 0.4],
 ], JSON_UNESCAPED_UNICODE);
 
-$models = defined('GEMINI_MODEL') ? [GEMINI_MODEL] : ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+$models = defined('GEMINI_MODEL') ? [GEMINI_MODEL] : ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash'];
 $base = defined('GEMINI_BASE') ? GEMINI_BASE : 'https://generativelanguage.googleapis.com/v1beta/models/';
 $reply = '';
 foreach ($models as $model) {
