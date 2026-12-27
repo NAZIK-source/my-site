@@ -737,7 +737,8 @@ q('cost').addEventListener('input',f);f()})();
   return T.fall}
  F.onsubmit=function(e){e.preventDefault();var t=I.value.trim();if(!t||busy)return;I.value='';add(t,'me');hist.push({role:'user',text:t});busy=true;
   var w=add('…','bot');
-  fetch('/chat.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-12)})})
+  var ac=new AbortController();setTimeout(function(){ac.abort()},17000);
+  fetch('/chat.php',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-12)})})
    .then(function(r){return r.json()}).then(function(j){
     if(j&&j.reply){w.textContent=j.reply;hist.push({role:'model',text:j.reply});try{sessionStorage.setItem('cwh',JSON.stringify(hist.slice(-20)))}catch(e){}}
     else{w.remove();reply(local(t))}

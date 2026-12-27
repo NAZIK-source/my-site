@@ -84,10 +84,12 @@ function mkbody($system, $contents, $think) {
   return json_encode(['systemInstruction' => ['parts' => [['text' => $system]]], 'contents' => $contents, 'generationConfig' => $gc], JSON_UNESCAPED_UNICODE);
 }
 $reply = '';
+$deadline = microtime(true) + 14;   // общий потолок ожидания ИИ, потом сценарий
 foreach ($models as $model) {
-  foreach ([true, false] as $think) {           // если модель не знает thinkingLevel (400), повторяем без него
+  foreach ([true, false] as $think) {
+    $left = $deadline - microtime(true); if ($left < 2) break 2;           // если модель не знает thinkingLevel (400), повторяем без него
     $ch = curl_init($base . $model . ':generateContent');
-    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 25,
+    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => max(2, min(10, (int)$left)),
       CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'x-goog-api-key: ' . GEMINI_API_KEY], CURLOPT_POSTFIELDS => mkbody($SYSTEM, $contents, $think)]);
     $res = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); $cerr = curl_error($ch); curl_close($ch);
     if ($code === 200 && ($j = json_decode($res, true))) {
