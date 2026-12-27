@@ -210,6 +210,22 @@ details p{color:var(--mut);margin-top:12px}
 .final .cta{justify-content:center;margin-top:28px}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cw-btn{position:fixed;left:18px;bottom:18px;z-index:70;background:linear-gradient(135deg,#e2bf6b,#c9a24a);color:#181408;font:700 15px Inter,sans-serif;border:0;border-radius:30px;padding:14px 20px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.cw{position:fixed;left:18px;bottom:18px;width:360px;max-width:calc(100vw - 24px);height:520px;max-height:calc(100vh - 36px);z-index:80;background:#161b23;border:1px solid #2c3441;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.6);display:none;flex-direction:column;overflow:hidden}
+.cw.open{display:flex}
+.cw-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#1c222c;border-bottom:1px solid #2c3441;font-weight:700}
+.cw-h small{display:block;font-weight:400;color:#9aa6b8;font-size:12px}
+.cw-x{background:none;border:0;color:#9aa6b8;font-size:22px;cursor:pointer}
+.cw-m{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.cw-b{max-width:86%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+.cw-b.bot{background:#222a36;color:#e6ebf3;align-self:flex-start;border-bottom-left-radius:4px}
+.cw-b.me{background:#c9a24a;color:#181408;align-self:flex-end;border-bottom-right-radius:4px}
+.cw-q{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.cw-q button{background:#1c222c;border:1px solid #2c3441;color:#e2bf6b;border-radius:16px;padding:6px 12px;font-size:13px;cursor:pointer}
+.cw-f{flex-direction:row;align-items:stretch;gap:8px;padding:10px;border-top:1px solid #2c3441}
+.cw-f input{flex:1;width:auto;margin:0;background:#12161d;border:1px solid #2c3441;border-radius:12px;color:#eef1f6;padding:11px 12px;font-size:15px;min-width:0}
+.cw-f button{flex:none;width:52px;background:#c9a24a;border:0;border-radius:12px;color:#181408;font-weight:700;padding:0 16px;cursor:pointer}
+@media(max-width:600px){.cw-btn{left:12px;bottom:12px;padding:12px 16px;font-size:14px}.cw{left:6px;bottom:6px;width:calc(100vw - 12px);height:calc(100vh - 12px)}}
 .float{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:60}
 .float a{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.4);transition:.2s}
 .float a:hover{transform:scale(1.08)}
@@ -605,6 +621,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </footer>
 
 <div id="vm" role="dialog" aria-modal="true" aria-label="Просмотр видео"><button class="x" id="vx" type="button" aria-label="Закрыть">×</button><video id="vmv" controls playsinline></video><div class="vt" id="vt"></div></div>
+<button class="cw-btn" id="cwBtn" type="button">💬 Спросить консультанта</button>
+<div class="cw" id="cw" role="dialog" aria-label="Консультант BotPro"><div class="cw-h"><div>Консультант BotPro<small>Отвечаю на вопросы и принимаю заявки</small></div><button class="cw-x" id="cwX" type="button" aria-label="Закрыть">×</button></div><div class="cw-m" id="cwM"></div><div class="cw-q" id="cwQ"></div><form class="cw-f" id="cwF"><input id="cwI" maxlength="500" placeholder="Напишите вопрос…" autocomplete="off"><button type="submit">→</button></form></div>
 <div class="float">
  <a class="f-tg" href="https://t.me/botpro_kz_bot" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg viewBox="0 0 24 24"><path d="M9.8 15.6l-.4 4c.5 0 .8-.2 1.1-.5l2.6-2.5 5.4 4c1 .5 1.7.3 2-.9l3.6-17c.4-1.5-.5-2.1-1.5-1.7L1.6 10.2c-1.4.5-1.4 1.3-.2 1.7l5.4 1.7L19.4 5.7c.6-.4 1.1-.2.7.2z"/></svg></a>
  <a class="f-wa" href="https://wa.me/77751810595?text=Здравствуйте!%20Хочу%20обсудить%20проект" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.7 1.200 1.600 2 2.900 2.600.3.2.5.1.7-.1l.8-1c.2-.3.4-.2.6-.1l1.800.9c.3.1.5.2.5.4 0 .2 0 .8-.2 1.400z"/></svg></a>
@@ -686,6 +704,44 @@ q('cost').addEventListener('input',f);f()})();
   var c=d.current,t=Math.round(c.temperature_2m);
   wx.innerHTML='Алматы <b>'+(t>0?'+':'')+t+'°C</b> '+(W[c.weather_code]||'');
  }).catch(function(){});
+})();
+</script>
+<script>
+(function(){
+ var btn=document.getElementById('cwBtn'),box=document.getElementById('cw'),M=document.getElementById('cwM'),Q=document.getElementById('cwQ'),F=document.getElementById('cwF'),I=document.getElementById('cwI');
+ var hist=[],busy=false,leadSent=false,started=false;
+ var T={
+  prices:'Ориентировочные цены (всегда «от», точную стоимость называю после короткого обсуждения):\nСайт-визитка: от 150 000 ₸\nСайт до 7 страниц: от 300 000 ₸\nПод ключ (название, логотип, сайт, бот, SEO): от 500 000 ₸\nTelegram-бот: от 200 000 ₸, с ИИ от 400 000 ₸\nWhatsApp/Instagram-бот: от 150 000 ₸\nQR-меню: 200 000 ₸ + от 15 000 ₸/мес\nРеклама Meta/Google: настройка от 50 000 ₸\nПоддержка: от 20 000 ₸/мес',
+  terms:'Сроки: лендинг 3–7 дней, сайт 7–14 дней, Telegram-бот 3–10 дней, QR-меню 5–7 дней. Срок считается с момента, когда вы передали материалы.',
+  services:'Делаю сайты и интернет-магазины, Telegram-, WhatsApp- и Instagram-ботов, ИИ-автоматизацию, QR-меню для кафе, настройку рекламы Meta и Google, SEO. Что вас интересует?',
+  cases:'Примеры: kttron.kz, aquaprice.kz, stroyprice.kz, taxirent.kz, бот фотоотчётов для бригад. Они в разделе «Кейсы» выше на этой странице.',
+  ask:'Оставьте имя и телефон или e-mail одним сообщением, например: «Айдар, +7 700 000 00 00». Специалист свяжется с вами.',
+  fall:'Этот вопрос лучше обсудить со специалистом. Оставьте имя и телефон или e-mail одним сообщением, и я передам заявку.'
+ };
+ function add(t,who){var d=document.createElement('div');d.className='cw-b '+who;d.textContent=t;M.appendChild(d);M.scrollTop=M.scrollHeight;return d}
+ function quick(){Q.innerHTML='';[['💰 Цены','prices'],['🛠 Услуги','services'],['⏱ Сроки','terms'],['🎬 Примеры','cases'],['📝 Заявка','ask']].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];b.onclick=function(){add(x[0],'me');hist.push({role:'user',text:x[0]});reply(T[x[1]])};Q.appendChild(b)})}
+ function reply(t){add(t,'bot');hist.push({role:'model',text:t});try{sessionStorage.setItem('cwh',JSON.stringify(hist.slice(-20)))}catch(e){}}
+ function open(){box.classList.add('open');btn.style.display='none';if(!started){started=true;try{hist=JSON.parse(sessionStorage.getItem('cwh')||'[]')}catch(e){hist=[]}
+  if(hist.length){hist.forEach(function(m){add(m.text,m.role==='user'?'me':'bot')})}else{reply('Здравствуйте! Я консультант BotPro.kz. Помогу подобрать сайт, бота или рекламу и передам заявку специалисту. Что вас интересует?')}quick()}I.focus()}
+ btn.onclick=open;document.getElementById('cwX').onclick=function(){box.classList.remove('open');btn.style.display=''};
+ function local(t){var l=t.toLowerCase();
+  var c=t.match(/(\+?\d[\d\s\-()]{8,})|([^\s@]+@[^\s@]+\.[^\s@]+)/);
+  if(c){var name=t.replace(c[0],'').replace(/[,.:;\-]+/g,' ').trim()||'Посетитель чата';
+   var ctx=hist.filter(function(m){return m.role==='user'}).map(function(m){return m.text}).slice(-3).join(' | ').slice(0,190);
+   fetch('/lead.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name.slice(0,60),contact:c[0].trim(),site:'Чат: '+ctx})}).catch(function(){});
+   leadSent=true;return 'Спасибо! Заявку передал, специалист свяжется с вами в ближайшее время.'}
+  if(/цен|стоим|сколько|прайс|тариф/.test(l))return T.prices;
+  if(/срок|долго|быстро|когда/.test(l))return T.terms;
+  if(/пример|кейс|портфолио|работ/.test(l))return T.cases;
+  if(/услуг|сайт|бот|реклам|qr|меню|seo/.test(l))return T.services;
+  return T.fall}
+ F.onsubmit=function(e){e.preventDefault();var t=I.value.trim();if(!t||busy)return;I.value='';add(t,'me');hist.push({role:'user',text:t});busy=true;
+  var w=add('…','bot');
+  fetch('/chat.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-12)})})
+   .then(function(r){return r.json()}).then(function(j){
+    if(j&&j.reply){w.textContent=j.reply;hist.push({role:'model',text:j.reply});try{sessionStorage.setItem('cwh',JSON.stringify(hist.slice(-20)))}catch(e){}}
+    else{w.remove();reply(local(t))}
+   }).catch(function(){w.remove();reply(local(t))}).then(function(){busy=false;M.scrollTop=M.scrollHeight})};
 })();
 </script>
 </body>
